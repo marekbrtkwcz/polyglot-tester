@@ -36,6 +36,28 @@ jobs:
       - name: Run plugin tests (guard + structure) with coverage gate
         run: python -m pytest .vibe/plugins/polyglot-dev/tests/ tests/ -q --cov=.vibe/plugins/polyglot-dev --cov=scripts --cov-report=term-missing --cov-fail-under=75
 
+  hook-chain-windows:
+    # The hooks.toml fallback chain (`python || python3 || py -3`) end-to-end
+    # through cmd's `||` semantics on native Windows.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Chain blocks a destructive command
+        shell: cmd
+        run: |
+          cd .vibe/plugins/polyglot-dev
+          echo {"command": "rm -rf build"} | python guard_all.py || python guard_all.py || py -3 guard_all.py
+          if errorlevel 1 exit /b 0
+          echo "chain should have blocked the command" & exit /b 1
+      - name: Chain allows a safe command
+        shell: cmd
+        run: |
+          cd .vibe/plugins/polyglot-dev
+          echo {"command": "ls"} | python guard_all.py || python guard_all.py || py -3 guard_all.py
+
   lint:
     runs-on: ubuntu-latest
     steps:

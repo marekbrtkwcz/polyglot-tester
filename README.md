@@ -114,13 +114,25 @@ never parsed as shell commands (`extract_command` skips `content`/`path`/
   `cp`/`mv`/`tee` onto a block device (`/dev/sd*`, `/dev/nvme*`, `/dev/mmcblk*`,
   `/dev/vd*`, `/dev/xvd*`, `/dev/hd*`)
 - `kubectl delete --all` / `--all-namespaces`
-- `git push --delete` and the `git push origin :branch` delete-refspec form
+- `git push --delete`, the `git push origin :branch` delete-refspec form, and
+  `git push --mirror`
 - PowerShell equivalents (the `powershell` tool): `Remove-Item` and its
-  `rm`/`del`/`erase`/`rd`/`ri` aliases combining `-Recurse` with `-Force`,
-  `Format-Volume`, `Clear-Disk -RemoveData`/`-RemoveOEM`
+  `rm`/`del`/`erase`/`rd`/`ri` aliases combining `-Recurse` with `-Force`
+  (full words or unambiguous prefixes like `-rec`/`-fo`), `Format-Volume`,
+  `Clear-Disk -RemoveData`/`-RemoveOEM`
+
+Global git options (`git -C <path>`, `git -c <name=value>`, `--git-dir=`,
+`--work-tree=`, `--no-pager`, `-P`) are seen through: `git -C repo reset
+--hard` is still blocked. Abbreviated GNU long options (`rm --rec --for`)
+count too.
 
 Unrecognized or unreadable payloads always pass through: the guard can never
-brick a session. Failures exit non-zero with the reason on stderr.
+brick a session. Failures exit non-zero with the reason on stderr. The guard
+protects against mistakes, not deliberate obfuscation (`r''m`, `$IFS`).
+
+The hook chain tries `python`, `python3`, then the Windows launcher `py -3`;
+if every command is blocked with an "empty stdin" message, no Python 3
+interpreter was found — install Python or set `POLYGLOT_GUARD_DISABLED=1`.
 
 Deliberate overrides via environment variables:
 

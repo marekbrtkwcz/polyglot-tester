@@ -14,7 +14,7 @@ disable switch; this entrypoint only shares the payload read.
 Fail-open on anything unreadable: the guards must never brick a session.
 One deliberate exception: an EMPTY stdin fails closed — the hook runner
 always sends a JSON payload, so empty stdin means this process is the
-fallback interpreter in a `python guard_all.py || python3 guard_all.py`
+fallback interpreter in a `python guard_all.py || python3 guard_all.py || py -3 guard_all.py`
 chain whose first run already consumed the payload.
 """
 
@@ -49,7 +49,9 @@ def main():
     if payload is EMPTY:
         sys.stderr.write(
             "blocked by polyglot-dev guard: empty stdin, no payload to inspect "
-            "(fail-closed)\n"
+            "(fail-closed). If EVERY command is blocked this way, no Python 3 "
+            "interpreter was found (tried python, python3, py -3) - install "
+            "Python or set POLYGLOT_GUARD_DISABLED=1\n"
         )
         return 1
     if payload is None:

@@ -66,6 +66,10 @@ def assert_blocked(result, reason):
         "rm -Rf build",  # GNU uppercase-R spelling
         "rm -R -f build",
         "rm -Recurse -Force build",  # PowerShell long parameters
+        "rm -rec -fo build",  # PowerShell unambiguous prefixes
+        "rm -recur -forc build",
+        "rm --rec --for build",  # abbreviated GNU long options
+        "rm --recurs --forc build",
     ],
 )
 def test_bulk_rm_blocked(command):
@@ -86,6 +90,10 @@ def test_bulk_rm_blocked(command):
         "rm -r dir -- --force",  # after --, --force is a path
         "transform --force",  # rm is a substring, not a word
         "grep rm readme",  # rm as a plain argument
+        "rm --recurse build",  # abbreviated/long option without force
+        "rm --fo build",  # force prefix without recursive
+        "rm -rec build",  # PowerShell prefix without force
+        "rm -fo build",
     ],
 )
 def test_bulk_rm_allowed(command):
@@ -107,6 +115,28 @@ def test_bulk_rm_allowed(command):
         ),
         ("git stash drop", "git stash drop/clear: loses stashed work"),
         ("git stash clear", "git stash drop/clear: loses stashed work"),
+        ("git push --mirror", "git push --mirror: overwrites all refs on the remote"),
+        (
+            "git push origin --mirror",
+            "git push --mirror: overwrites all refs on the remote",
+        ),
+        ("git -C repo reset --hard", "git reset --hard: discards working tree"),
+        (
+            "git -c core.fsmonitor=false clean -fd",
+            "git clean -f: deletes untracked files",
+        ),
+        (
+            "git --no-pager stash drop",
+            "git stash drop/clear: loses stashed work",
+        ),
+        (
+            "git -C repo push origin --delete feature",
+            "git push --delete: removes a remote branch",
+        ),
+        (
+            "git -C repo push --mirror",
+            "git push --mirror: overwrites all refs on the remote",
+        ),
     ],
 )
 def test_git_patterns_blocked(command, reason):
@@ -184,6 +214,14 @@ def test_force_with_lease_allowed():
             "Clear-Disk -Number 0 -RemoveData -RemoveOEM",
             "Clear-Disk -RemoveData: wipes the disk",
         ),
+        (
+            "Remove-Item -rec -fo build",  # unambiguous parameter prefixes
+            "Remove-Item -Recurse -Force: irreversible bulk delete",
+        ),
+        (
+            "del -Recur -Forc build",
+            "Remove-Item -Recurse -Force: irreversible bulk delete",
+        ),
     ],
 )
 def test_powershell_destructive_blocked(command, reason):
@@ -201,6 +239,10 @@ def test_powershell_destructive_blocked(command, reason):
         "rm -Recurse -Confirm build",  # -Confirm is a prompt, not -Force
         "rm -Confirm build",  # letters r/f inside a long parameter are not flags
         "Remove-Item -WhatIf -Recurse build",
+        "Remove-Item x -Recurse",  # recurse prefix/full without force
+        "Remove-Item -rec build",
+        "Remove-Item -fo build",  # force prefix without recurse
+        "Remove-Item -Confirm -Recurse build",  # prompt parameter, not a flag
     ],
 )
 def test_powershell_near_misses_allowed(command):
@@ -223,6 +265,8 @@ def test_powershell_near_misses_allowed(command):
         "git push origin +main",  # +refspec: force-push without --force
         "git push origin +HEAD:feature/x",
         "git push +feature/x",
+        "git -C repo push --force origin main",  # force behind global options
+        "git -c x=y push -f origin feature/x",
     ],
 )
 def test_force_push_token_spellings_blocked(command):
@@ -280,6 +324,9 @@ def test_protected_push_blocked(command):
         "git push -n origin main",  # -n is the short --dry-run
         "git push -nv origin main",
         "git push",
+        "git -C repo status",  # global options with a safe subcommand
+        "git -C repo push origin feature/x",
+        "git -c x=y push --dry-run origin main",
     ],
 )
 def test_non_protected_push_allowed(command):
@@ -293,6 +340,9 @@ def test_non_protected_push_allowed(command):
         "git push origin +main",  # force refspec: destination still decides
         "git push origin +refs/heads/main",
         "git push origin +HEAD:release/2.0",
+        "git -C repo push origin main",  # global git options seen through
+        "git -c x=y push origin HEAD:main",
+        "git --git-dir=.git --work-tree=. push origin master",
     ],
 )
 def test_protected_push_force_refspec_destination(command):

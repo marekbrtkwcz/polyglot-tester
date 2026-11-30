@@ -21,10 +21,17 @@ import os
 import re
 import sys
 
+# Global git options (-C <path>, -c <name=value>, --git-dir=, --work-tree=,
+# --no-pager, -P) may appear between `git` and the subcommand in any number:
+# `git -C repo reset --hard` is still a reset --hard.
+GIT = (
+    r"\bgit(?:\s+(?:-C\s+\S+|-c\s+\S+|--git-dir=\S+|--work-tree=\S+|--no-pager|-P))*\s+"
+)
+
 BLOCKED_PATTERNS = [
-    (r"\bgit\s+reset\s+--hard", "git reset --hard: discards working tree"),
-    (r"\bgit\s+clean\s+-[a-z]*f", "git clean -f: deletes untracked files"),
-    (r"\bgit\s+stash\s+(drop|clear)", "git stash drop/clear: loses stashed work"),
+    (GIT + r"reset\s+--hard", "git reset --hard: discards working tree"),
+    (GIT + r"clean\s+-[a-z]*f", "git clean -f: deletes untracked files"),
+    (GIT + r"stash\s+(drop|clear)", "git stash drop/clear: loses stashed work"),
     (r"\bfind\b[^;|&]*\s--?delete\b", "find -delete: irreversible bulk delete"),
     (
         r"\bdd\b[^;|&]*\bof=/dev/(?!null\b)\S*",
@@ -61,15 +68,23 @@ BLOCKED_PATTERNS = [
         "kubectl delete --all: removes every resource in scope",
     ),
     (
-        r"\bgit\s+push\b[^;|&]*\s--delete\b",
+        GIT + r"push\b[^;|&]*\s--delete\b",
         "git push --delete: removes a remote branch",
     ),
-    (r"\bgit\s+push\b[^;|&]*\s(?::\S+)", "git push :ref: deletes the remote branch"),
-    # PowerShell equivalents, for the `powershell` shell tool on native
-    # Windows. Long parameters only: -Recurse without -Force passes, like
-    # `rm -r` does; `rm -Recurse -Force` is already caught by is_bulk_rm.
     (
-        r"(?i:\b(?:remove-item|del|erase|rd|ri)\b(?=[^;|&]*\s-[a-z]*recurse)(?=[^;|&]*\s-[a-z]*force))",
+        GIT + r"push\b[^;|&]*\s--mirror\b",
+        "git push --mirror: overwrites all refs on the remote",
+    ),
+    (GIT + r"push\b[^;|&]*\s(?::\S+)", "git push :ref: deletes the remote branch"),
+    # PowerShell equivalents, for the `powershell` shell tool on native
+    # Windows. Long parameters only, matched by their full word or an
+    # unambiguous prefix (-rec, -recur = -Recurse; -fo, -forc = -Force;
+    # Remove-Item also accepts the short -r/-f): -Recurse without -Force
+    # passes, like `rm -r` does; `rm -Recurse -Force` is caught by is_bulk_rm.
+    (
+        r"(?i:\b(?:remove-item|del|erase|rd|ri)\b"
+        r"(?=[^;|&]*\s-(?:r|re|rec|recu|recur|recurs|recurse)\b)"
+        r"(?=[^;|&]*\s-(?:f|fo|for|forc|force)\b))",
         "Remove-Item -Recurse -Force: irreversible bulk delete",
     ),
     (
@@ -192,7 +207,9 @@ def is_bulk_rm(command):
     Catches every flag spelling: -rf, -fr, -r -f, -fr --force, -r dir -f,
     clusters of any length (-vrf, -irfv, -dvrf), --recursive --force, the
     uppercase GNU -R, the capitalized PowerShell -Recurse/-Force long
-    parameters, and rm invocations inside a command chain.
+    parameters and their unambiguous prefixes (-rec, -fo, -forc), the
+    abbreviated GNU long options (--rec, --for), and rm invocations inside
+    a command chain.
     """
     for match in re.finditer(r"\brm\b", command):
         segment = segment_after(command, match.end())
@@ -202,10 +219,13 @@ def is_bulk_rm(command):
             if token in ("-", "--"):
                 break  # end of options: everything after is a path
             if token.startswith("--"):
-                if token == "--recursive":
-                    recursive = True
-                elif token == "--force":
-                    force = True
+                name = token[2:]
+                if name == "recursive" or (
+                    len(name) >= 3 and "recursive".startswith(name)
+                ):
+                    recursive = True  # --recursive, --rec, --recur, ...
+                elif name == "force" or (len(name) >= 3 and "force".startswith(name)):
+                    force = True  # --force, --for, --forc, ...
             elif token.startswith("-") and len(token) > 1:
                 name = token[1:].lower()
                 if name in LONG_RM_FLAGS:
@@ -221,6 +241,14 @@ def is_bulk_rm(command):
                     if "r" in name:
                         recursive = True
                     if "f" in name:
+                        force = True
+                elif "recurse".startswith(name) or "force".startswith(name):
+                    # PowerShell accepts unambiguous parameter prefixes:
+                    # -rec/-recur = -Recurse, -fo/-forc = -Force (the ambiguous
+                    # -r is already covered by the short cluster above)
+                    if "recurse".startswith(name):
+                        recursive = True
+                    else:
                         force = True
                 # other single-dash words are long parameters
                 # (e.g. -Confirm): not flag clusters, ignore them
@@ -238,7 +266,7 @@ def is_force_push(command):
     blocks only when the expected ref is missing or malformed (e.g. =false).
     The safe forms --force-with-lease and --force-with-lease=<ref>:<sha> pass.
     """
-    for match in re.finditer(r"\bgit\s+push\b", command):
+    for match in re.finditer(GIT + r"push\b", command):
         segment = segment_after(command, match.end())
         for token in segment.split():
             if token == "--force":
@@ -267,7 +295,7 @@ def is_protected_push(command):
     """
     if os.environ.get("POLYGLOT_GUARD_ALLOW_PROTECTED_PUSH") == "1":
         return False
-    for match in re.finditer(r"\bgit\s+push\b", command):
+    for match in re.finditer(GIT + r"push\b", command):
         tokens = segment_after(command, match.end()).split()
         if any(
             token == "--dry-run" or re.fullmatch(r"-[a-zA-Z]*n[a-zA-Z]*", token)
@@ -341,7 +369,9 @@ def main():
     if payload is EMPTY:
         sys.stderr.write(
             "blocked by polyglot-dev guard: empty stdin, no payload to inspect "
-            "(fail-closed)\n"
+            "(fail-closed). If EVERY command is blocked this way, no Python 3 "
+            "interpreter was found (tried python, python3, py -3) - install "
+            "Python or set POLYGLOT_GUARD_DISABLED=1\n"
         )
         return 1
     if payload is None:

@@ -2,12 +2,12 @@
 name = "polyglot-dev-guards"
 type = "pre_tool"
 match = "re:bash|git_bash|powershell|process_start"
-command = "python guard_all.py || python3 guard_all.py"
+command = "python guard_all.py || python3 guard_all.py || py -3 guard_all.py"
 strict = true
 
 [[hooks]]
 name = "polyglot-dev-secrets-in-files"
 type = "pre_tool"
 match = "re:write_file|edit"
-command = "python guard_secrets.py || python3 guard_secrets.py"
+command = "python guard_secrets.py || python3 guard_secrets.py || py -3 guard_secrets.py"
 strict = true
