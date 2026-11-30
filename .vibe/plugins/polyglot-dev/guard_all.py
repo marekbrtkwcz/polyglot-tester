@@ -47,11 +47,12 @@ CHECKS = (
 def main():
     payload = read_payload()
     if payload is EMPTY:
+        # Neutral on purpose: no hint about disable switches here — this runs
+        # as the fallback interpreter after a block, and the agent must not
+        # learn that setting an env var silences the guard.
         sys.stderr.write(
             "blocked by polyglot-dev guard: empty stdin, no payload to inspect "
-            "(fail-closed). If EVERY command is blocked this way, no Python 3 "
-            "interpreter was found (tried python, python3, py -3) - install "
-            "Python or set POLYGLOT_GUARD_DISABLED=1\n"
+            "(fail-closed)\n"
         )
         return 1
     if payload is None:

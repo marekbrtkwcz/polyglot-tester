@@ -21,11 +21,14 @@ import os
 import re
 import sys
 
-# Global git options (-C <path>, -c <name=value>, --git-dir=, --work-tree=,
-# --no-pager, -P) may appear between `git` and the subcommand in any number:
-# `git -C repo reset --hard` is still a reset --hard.
+# Global git options may appear between `git` and the subcommand in any
+# number: `git -C repo reset --hard` is still a reset --hard. Paths with
+# spaces may be quoted (`git -C "my repo" …`), git.exe is the Windows
+# spelling, and any valueless --flag (--bare, --no-pager, …) counts.
 GIT = (
-    r"\bgit(?:\s+(?:-C\s+\S+|-c\s+\S+|--git-dir=\S+|--work-tree=\S+|--no-pager|-P))*\s+"
+    r"\bgit(?:\.exe)?(?:\s+(?:-C\s+(?:\"[^\"]*\"|'[^']*'|\S+)"
+    r"|-c\s+(?:\"[^\"]*\"|'[^']*'|\S+)"
+    r"|--git-dir=\S+|--work-tree=\S+|--[a-z-]+|-P))*\s+"
 )
 
 BLOCKED_PATTERNS = [
@@ -82,7 +85,7 @@ BLOCKED_PATTERNS = [
     # Remove-Item also accepts the short -r/-f): -Recurse without -Force
     # passes, like `rm -r` does; `rm -Recurse -Force` is caught by is_bulk_rm.
     (
-        r"(?i:\b(?:remove-item|del|erase|rd|ri)\b"
+        r"(?i:(?:^|[\s;&|(])(?:remove-item|del|erase|rd|ri)(?=\s)"
         r"(?=[^;|&]*\s-(?:r|re|rec|recu|recur|recurs|recurse)\b)"
         r"(?=[^;|&]*\s-(?:f|fo|for|forc|force)\b))",
         "Remove-Item -Recurse -Force: irreversible bulk delete",
@@ -367,11 +370,12 @@ def run_payload(payload):
 def main():
     payload = read_payload()
     if payload is EMPTY:
+        # Neutral on purpose: no hint about disable switches here — this runs
+        # as the fallback interpreter after a block, and the agent must not
+        # learn that setting an env var silences the guard.
         sys.stderr.write(
             "blocked by polyglot-dev guard: empty stdin, no payload to inspect "
-            "(fail-closed). If EVERY command is blocked this way, no Python 3 "
-            "interpreter was found (tried python, python3, py -3) - install "
-            "Python or set POLYGLOT_GUARD_DISABLED=1\n"
+            "(fail-closed)\n"
         )
         return 1
     if payload is None:

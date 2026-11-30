@@ -137,6 +137,20 @@ def test_bulk_rm_allowed(command):
             "git -C repo push --mirror",
             "git push --mirror: overwrites all refs on the remote",
         ),
+        ('git -C "my repo" reset --hard', "git reset --hard: discards working tree"),
+        (
+            "git -c 'core.fsmonitor=false' stash clear",
+            "git stash drop/clear: loses stashed work",
+        ),
+        ("git.exe reset --hard", "git reset --hard: discards working tree"),
+        (
+            "git --bare push --force origin x",
+            "git push --force: rewrites remote history",
+        ),
+        (
+            "git --literal-pathspecs clean -fd",
+            "git clean -f: deletes untracked files",
+        ),
     ],
 )
 def test_git_patterns_blocked(command, reason):
@@ -222,6 +236,14 @@ def test_force_with_lease_allowed():
             "del -Recur -Forc build",
             "Remove-Item -Recurse -Force: irreversible bulk delete",
         ),
+        (
+            "del -r -f build",  # short prefixes Remove-Item accepts
+            "Remove-Item -Recurse -Force: irreversible bulk delete",
+        ),
+        (
+            "echo hi; Remove-Item -rec -fo build",  # alias after a separator
+            "Remove-Item -Recurse -Force: irreversible bulk delete",
+        ),
     ],
 )
 def test_powershell_destructive_blocked(command, reason):
@@ -243,6 +265,9 @@ def test_powershell_destructive_blocked(command, reason):
         "Remove-Item -rec build",
         "Remove-Item -fo build",  # force prefix without recurse
         "Remove-Item -Confirm -Recurse build",  # prompt parameter, not a flag
+        "python scripts/del.py -r -f",  # del inside a filename is not the alias
+        "grep -ri foo -r -f pats.txt",  # -ri is grep's own flag
+        "git branch --del old -r -f",  # --del is a git option, not Remove-Item
     ],
 )
 def test_powershell_near_misses_allowed(command):
