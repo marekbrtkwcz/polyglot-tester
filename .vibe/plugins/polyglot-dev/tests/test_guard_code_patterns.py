@@ -176,3 +176,21 @@ class TestTestFileSkipping:
     def test_spec_file_skipped(self):
         f = gcp.scan_code(": any", "typescript", "src/foo.spec.ts")
         assert not any("any" in x[1] for x in f)
+
+
+class TestWindowsPaths:
+    def test_backslash_path_detected(self):
+        bs = chr(92)
+        assert gcp.is_test_file(f"tests{bs}test_auth.py")
+        assert gcp.is_test_file(f"src{bs}test_auth.py")
+
+    def test_go_test_file(self):
+        assert gcp.is_test_file("foo_test.go")
+        assert gcp.is_test_file("internal/bar_test.go")
+
+    def test_root_test_file(self):
+        assert gcp.is_test_file("test_auth.py")
+
+    def test_non_test_backslash(self):
+        bs = chr(92)
+        assert not gcp.is_test_file(f"app{bs}config.py")

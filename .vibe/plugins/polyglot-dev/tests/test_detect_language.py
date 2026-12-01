@@ -211,3 +211,19 @@ class TestMonorepoMultiSubdir:
         (deep / "pyproject.toml").write_text("[project]")
         found = dl.find_markers(str(tmp_path))
         assert any("pyproject.toml" in k for k in found)
+
+
+class TestSkipDirs:
+    def test_node_modules_skipped(self, tmp_path):
+        nm = tmp_path / "node_modules" / "some-pkg"
+        nm.mkdir(parents=True)
+        (nm / "go.mod").write_text("module fake")
+        found = dl.find_markers(str(tmp_path))
+        assert not any("node_modules" in k for k in found)
+
+    def test_vendor_skipped(self, tmp_path):
+        v = tmp_path / "vendor"
+        v.mkdir()
+        (v / "package.json").write_text("{}")
+        found = dl.find_markers(str(tmp_path))
+        assert not any("vendor" in k for k in found)

@@ -137,9 +137,11 @@ FILE_LANG = {
 }
 
 TEST_FILE_PATTERN = re.compile(
-    r"(^|[\/])(test_|tests|__tests__|spec|fixtures?|conftest|mock)[\/]"
-    r"|\.(test|spec|fixture)\.\w+$"
-    r"|(^|[\/])tests?\.py$",
+    r"(^|/)(test_|tests|__tests__|spec|fixtures?|conftest|mock)/"  # dir prefix: tests/, test_foo/
+    r"|(^|/)test_[^/]*\.\w+$"  # root-level test_auth.py
+    r"|\.(test|spec|fixture)\.\w+$"  # foo.test.ts, foo.spec.py
+    r"|(^|/)tests?\.py$"  # tests.py / test.py
+    r"|_test\.go$",  # Go: foo_test.go
     re.IGNORECASE,
 )
 
@@ -157,7 +159,9 @@ def detect_lang(file_path):
 
 
 def is_test_file(file_path):
-    return bool(TEST_FILE_PATTERN.search(file_path or ""))
+    # Normalize Windows backslashes so the regex only needs to handle /
+    normalized = (file_path or "").replace("\\", "/")
+    return bool(TEST_FILE_PATTERN.search(normalized))
 
 
 def is_comment_or_string(line):

@@ -42,6 +42,28 @@ SUBDIR_MARKERS = {
 
 MAX_SUBDIR_DEPTH = 2
 
+# Directories never worth scanning for language markers
+SKIP_DIRS = {
+    "node_modules",
+    "vendor",
+    "venv",
+    ".venv",
+    "env",
+    "dist",
+    "build",
+    "target",
+    "__pycache__",
+    ".git",
+    ".hg",
+    ".svn",
+    "coverage",
+    ".next",
+    ".nuxt",
+    "out",
+    "bin",
+    "obj",
+}
+
 
 def read_payload():
     """Read JSON from stdin; return None on any failure (fail-open)."""
@@ -80,7 +102,7 @@ def find_markers(cwd):
             if depth == MAX_SUBDIR_DEPTH:
                 return
             for entry in entries:
-                if entry.startswith("."):
+                if entry.startswith(".") or entry in SKIP_DIRS:
                     continue
                 sub = os.path.join(base, entry)
                 if os.path.isdir(sub):
