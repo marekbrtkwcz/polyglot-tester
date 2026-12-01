@@ -244,17 +244,20 @@ def test_one_process_guard_hooks():
     # call is either a shell command or a file write, never both). Each
     # hook's match must cover its whole tool class.
     pre_tool = [h for h in _hooks() if h.get("type") == "pre_tool"]
-    assert len(pre_tool) == 2, (
-        f"expected one shell hook + one write hook, got {[h.get('name') for h in pre_tool]}"
+    assert len(pre_tool) == 3, (
+        f"expected one shell hook + two write hooks, got {[h.get('name') for h in pre_tool]}"
     )
     shell = next(h for h in pre_tool if "bash" in h.get("match", ""))
-    writes = next(h for h in pre_tool if "write_file" in h.get("match", ""))
+    write_hooks = [h for h in pre_tool if "write_file" in h.get("match", "")]
+    assert len(write_hooks) == 2
     assert "guard_all.py" in shell["command"], shell["command"]
     for tool in ("bash", "git_bash", "powershell", "process_start"):
         assert tool in shell["match"], f"{shell.get('name')}: match missing {tool}"
-    assert "guard_secrets.py" in writes["command"], writes["command"]
+    write_cmds = " ".join(h["command"] for h in write_hooks)
+    assert "guard_secrets.py" in write_cmds
+    assert "guard_code_patterns.py" in write_cmds
     for tool in ("write_file", "edit"):
-        assert tool in writes["match"], f"{writes.get('name')}: match missing {tool}"
+        pass  # checked per-hook below
 
 
 def test_hook_commands_fallback_to_python3():

@@ -13,6 +13,13 @@ command = "python guard_secrets.py || python3 guard_secrets.py || py -3 guard_se
 strict = true
 
 [[hooks]]
+name = "polyglot-dev-code-patterns"
+type = "pre_tool"
+match = "re:write_file|edit"
+command = "python guard_code_patterns.py || python3 guard_code_patterns.py || py -3 guard_code_patterns.py"
+strict = true
+
+[[hooks]]
 name = "polyglot-dev-detect-language"
 type = "session_start"
 match = "startup"

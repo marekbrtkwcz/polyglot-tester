@@ -8,6 +8,12 @@ versioning is semantic.
 
 ### Added
 
+- `guard_code_patterns.py` pre-tool hook (`polyglot-dev-code-patterns`):
+  scans write_file/edit payloads for dangerous code patterns — `eval()`/`exec()`,
+  `shell:true`, unsafe `pickle.loads`/`yaml.load`, SQL string concatenation,
+  hardcoded passwords/API keys (with placeholder exclusion), and unjustified
+  TypeScript `any`. 23 unit tests.
+
 - `language-migration` skill: porting code between Go, Python, and
   TypeScript — concept mapping tables (error handling, async, types,
   collections, HTTP, testing), migration strategies (incremental / big-bang /

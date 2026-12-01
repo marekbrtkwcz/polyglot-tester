@@ -78,6 +78,7 @@ mistyped `rm -rf` or force-push is blocked with an explanation, never executed.
 | Knowledge | `polyglot-dev:javascript-typescript`, `polyglot-dev:python`, `polyglot-dev:go`, `polyglot-dev:ci-cd`, `polyglot-dev:testing`, `polyglot-dev:docker`, `polyglot-dev:databases`, `polyglot-dev:security`, `polyglot-dev:cloud`, `polyglot-dev:architecture` | Toolchains, conventions, and diagnostics per language plus CI/CD, testing, containers, databases, security, cloud, architecture patterns |
 | Hook | `polyglot-dev-guards` | One `pre_tool` hook on every shell tool (`bash`/`git_bash`/`powershell`/`process_start`), a single Python process (`guard_all.py`) running destructive-command, secrets-in-git, WIP-commit, and pre-push checks (see below) |
 | Hook | `polyglot-dev-secrets-in-files` | Before `write_file`/`edit`, scans the text about to be written for secret patterns (single process, `guard_secrets.py`) |
+| Hook | `polyglot-dev-code-patterns` | Before `write_file`/`edit`, scans the text for dangerous code patterns: `eval()`/`exec()`, unsafe deserialization (pickle/yaml), SQL concatenation, hardcoded credentials, unjustified TS `any` (`guard_code_patterns.py`) |
 | Hook | `polyglot-dev-detect-language` | On `session_start`, scans the project for language marker files (`go.mod`, `pyproject.toml`, `package.json`, …) and injects the detected stack + matching skills into context (`detect_language.py`) |
 
 ## The destructive-command guard
