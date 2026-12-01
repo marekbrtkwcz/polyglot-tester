@@ -32,6 +32,7 @@ mistyped `rm -rf` or force-push is blocked with an explanation, never executed.
 | Component | Name | What it does |
 | --- | --- | --- |
 | Skill | `polyglot-dev:feature-workflow` | End-to-end delivery loop: understand → plan → test-first implement → verify → review → hand off, with workflow chaining to the right skill per phase |
+| Skill | `polyglot-dev:project-templates` | Starting a new project: templates for API service, CLI tool, web app, and library/package with structure, skill order, and first commands per language |
 | Skill | `polyglot-dev:language-migration` | Porting code between Go/Python/TS: concept mapping (errors, async, types, collections), migration strategies, common pitfalls |
 | Skill | `polyglot-dev:testing` | Writing and running tests per language: fast isolated unit tests, mocks, framework detection, structure, deterministic data, single-test runs, coverage; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:code-review` | Per-language review checklists (JS/TS, Python, Go) with a severity-ranked verdict format |

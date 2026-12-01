@@ -140,7 +140,8 @@ not dominate. The graphql and observability groups are covered by A10/A11.
 | A44 | "Replace ESLint and Prettier with Biome in our TypeScript repo and wire a failing CI gate plus pre-commit hook" | `typescript-toolchain` | `ci-cd` |
 | A45 | "Stream a 2 GB CSV through our Node.js TypeScript CLI and shut down cleanly on SIGINT without dropping buffers" | `typescript-core` | `web-and-apis` |
 | A46 | "Replace the `any` casts in our TypeScript API client with discriminated unions, branded IDs, and custom type guards"  | `typescript-core` | `idioms` |
-| A47 | "We are rewriting our Python service in Go — what is the safest way to migrate it without breaking the API?" | `language-migration` | `refactoring` |
+| A47 | "We are rewriting our Python service in Go — what is the safest way to migrate it without breaking the API?"  | `language-migration` | `refactoring` |
+| A48 | "We are starting a new REST API from scratch in Go — what project structure and setup steps should we follow?" | `project-templates` | `project-structure` |
 
 ## Merged groups
 
@@ -156,9 +157,9 @@ every group's deferral sentences and twin-collision rows.
 
 ## Coverage
 
-Coverage accounting (2026-12-01): **35 of 35 skills** have at least one
-must-fire case (A1–A47 — `database`, `observability`, and `testing` each have
-two cases, so 47 cases cover all 35 unique skills). Enforced in
+Coverage accounting (2026-12-01): **36 of 36 skills** have at least one
+must-fire case (A1–A48 — `database`, `observability`, and `testing` each have
+two cases, so 48 cases cover all 36 unique skills). Enforced in
 `tests/test_eval_skill_matching.py`.
 Extend per the coverage rule as skills are edited: one must-fire case
 rides along with the edit that needs it — do not batch-write cases nobody

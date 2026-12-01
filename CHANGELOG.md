@@ -8,6 +8,10 @@ versioning is semantic.
 
 ### Added
 
+- `project-templates` skill: four starter templates (API service, CLI tool,
+  web app, library/package) with per-language folder structure, ordered skill
+  lists, and first commands for Go, Python, and TypeScript.
+
 - `guard_code_patterns.py` pre-tool hook (`polyglot-dev-code-patterns`):
   scans write_file/edit payloads for dangerous code patterns — `eval()`/`exec()`,
   `shell:true`, unsafe `pickle.loads`/`yaml.load`, SQL string concatenation,
