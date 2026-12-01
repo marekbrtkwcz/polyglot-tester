@@ -6,6 +6,14 @@ versioning is semantic.
 
 ## [Unreleased]
 
+### Added
+
+- `detect_language.py` session-start hook: scans the project for language
+  marker files (`go.mod`, `pyproject.toml`, `package.json`, `Cargo.toml`, …)
+  including shallow monorepo subdirectories, and injects the detected stack
+  with matching polyglot-dev skill suggestions into the model's context.
+  Registered as `polyglot-dev-detect-language` in `hooks.toml`.
+
 ### Breaking
 
 - Consolidated 14 language-specific skills into 5 (skill count 43 → 34):

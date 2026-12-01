@@ -11,3 +11,10 @@ type = "pre_tool"
 match = "re:write_file|edit"
 command = "python guard_secrets.py || python3 guard_secrets.py || py -3 guard_secrets.py"
 strict = true
+
+[[hooks]]
+name = "polyglot-dev-detect-language"
+type = "session_start"
+match = "startup"
+command = "python detect_language.py || python3 detect_language.py || py -3 detect_language.py"
+description = "Detect project languages (Go/Python/JS-TS) from marker files and suggest matching skills"
