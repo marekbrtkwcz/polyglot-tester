@@ -8,6 +8,12 @@ versioning is semantic.
 
 ### Added
 
+- `language-migration` skill: porting code between Go, Python, and
+  TypeScript — concept mapping tables (error handling, async, types,
+  collections, HTTP, testing), migration strategies (incremental / big-bang /
+  strangler fig), characterization-test workflow, and common pitfalls
+  (integer division, truthiness, null/nil/undefined, mutable defaults).
+
 - `feature-workflow` skill: added a "Workflow chaining" section mapping each
   delivery phase (understand → plan → test-first → implement → verify →
   review → release) to the skill to load at that point, with rules for

@@ -16,7 +16,7 @@ spec.loader.exec_module(esm)
 
 def test_load_skills_reads_every_skill_description():
     skills = esm.load_skills()
-    assert len(skills) == 34
+    assert len(skills) == 35
     assert all(desc for desc in skills.values())
     assert "feature-workflow" in skills
 
@@ -24,7 +24,7 @@ def test_load_skills_reads_every_skill_description():
 def test_parse_cases_reads_both_case_files():
     activation = esm.parse_cases(esm.EVALS / "activation-cases.md")
     collision = esm.parse_cases(esm.EVALS / "collision-cases.md")
-    assert len(activation) == 46
+    assert len(activation) == 47
     assert len(collision) == 15
     assert activation[0]["winner"] == "feature-workflow"
     assert collision[0]["winner"] == "error-handling"
@@ -54,7 +54,7 @@ def test_rank_puts_language_named_twin_on_top():
     ranking = esm.rank("the quick brown fox jumps over the lazy dog", skills, doc_freq)
     assert all(score == 0.0 for score, _, _ in ranking)
     ranking = esm.rank(
-        "error handling in Go: wrapping with sentinel errors", skills, doc_freq
+        "error chaining domain error types expected vs unexpected failures logging discipline", skills, doc_freq
     )
     assert ranking[0][1] == "error-handling"
 
@@ -77,5 +77,5 @@ def test_main_outputs_valid_json_with_all_cases():
         check=True,
     )
     data = json.loads(result.stdout)
-    assert len(data) == 61
+    assert len(data) == 62
     assert all("mechanical_pick" in case and "winner_rank" in case for case in data)

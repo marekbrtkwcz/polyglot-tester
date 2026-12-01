@@ -61,8 +61,8 @@ def test_score_case_pass_flaky_and_fail():
 
 
 def test_load_selected_cases_filters_by_suite_and_id():
-    assert len(llm_eval.load_selected_cases("all")) == 61
-    assert len(llm_eval.load_selected_cases("activation")) == 46
+    assert len(llm_eval.load_selected_cases("all")) == 62
+    assert len(llm_eval.load_selected_cases("activation")) == 47
     assert len(llm_eval.load_selected_cases("collision")) == 15
     subset = llm_eval.load_selected_cases("all", ids=["A1", "C1"])
     assert [c["id"] for c in subset] == ["A1", "C1"]
@@ -95,7 +95,7 @@ def test_evaluate_cases_and_render_report():
 def test_main_dry_run_and_missing_key(monkeypatch, capsys):
     assert llm_eval.main(["--dry-run", "--ids", "A1,A2"]) == 0
     out = capsys.readouterr().out
-    assert "dry-run OK: 34 skills, 2 cases" in out
+    assert "dry-run OK: 35 skills, 2 cases" in out
 
     monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
