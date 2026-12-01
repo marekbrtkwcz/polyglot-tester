@@ -60,20 +60,11 @@ mistyped `rm -rf` or force-push is blocked with an explanation, never executed.
 | Skill | `polyglot-dev:project-structure` | Standard layout, packaging, toolchain and lint/format gates per stack; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:web-and-apis` | HTTP services/APIs per stack (net/http vs gin/echo/fiber, FastAPI/Django/Flask) plus browser DOM/fetch in JS/TS; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:ai-integration` | LLM integration per language: provider SDKs, prompting, structured output, embeddings/RAG, token budgets, prompt-injection safety, LLM feature testing |
-| Skill | `polyglot-dev:golang-libraries-and-patterns` | When to pick cobra/viper, gRPC, slog, wire/fx, lo, sqlc, testify |
-| Skill | `polyglot-dev:golang-design-and-data` | Structs vs interfaces, composition, common patterns, choosing data structures |
-| Skill | `polyglot-dev:golang-safety` | Panic recovery, nil map/pointer traps, races, overflow, input limits |
-| Skill | `polyglot-dev:golang-how-to` | Copy-paste recipes: HTTP server, JSON API, env, files, retry, shutdown |
-| Skill | `polyglot-dev:golang-pkg-go-dev` | Evaluating packages on pkg.go.dev, curated library categories |
-| Skill | `polyglot-dev:golang-samber-libs` | lo, oops, do, mo, hot, ro — what each is for and when to skip it |
-| Skill | `polyglot-dev:python-typing` | mypy strict, generics, TypeGuard, TypedDict, Protocols, overloads |
-| Skill | `polyglot-dev:python-data-and-validation` | pydantic v2 vs attrs vs dataclasses, Protocols, boundary validation |
-| Skill | `polyglot-dev:python-ecosystem` | Evaluating PyPI packages, curated picks (httpx, typer, polars, respx...) |
-| Skill | `polyglot-dev:typescript-typing-advanced` | Strict tsconfig, generics, utility types, type guards, branded types, discriminated unions |
-| Skill | `polyglot-dev:typescript-lint-format-tooling` | Biome vs ESLint+Prettier, type-aware linting, pre-commit hooks, CI gates that can fail |
-| Skill | `polyglot-dev:typescript-node-runtime` | Node versions, ESM/CJS, streams/buffers, CLI tools, env validation, graceful shutdown |
-| Skill | `polyglot-dev:typescript-ecosystem-and-packages` | npm/pnpm/yarn, semver, exports map, publishing with provenance, evaluating dependencies |
-| Skill | `polyglot-dev:typescript-build-and-bundling` | tsc vs bundlers, ESM+CJS+d.ts for libs, attw, Vite/esbuild/tsup, code splitting |
+| Skill | `polyglot-dev:golang-core` | Structs vs interfaces, patterns, recipes (HTTP server, JSON API, env, shutdown), and safety (panics, races, nil traps, overflow) |
+| Skill | `polyglot-dev:golang-ecosystem` | Choosing libraries (cobra/viper, gRPC, slog, wire/fx, sqlc), evaluating packages on pkg.go.dev, samber's lo/oops/do/mo |
+| Skill | `polyglot-dev:python-core` | mypy strict + typing (generics, TypeGuard, TypedDict, Protocols), data validation (pydantic v2 vs attrs), PyPI ecosystem and curated picks |
+| Skill | `polyglot-dev:typescript-core` | Advanced typing (strict tsconfig, generics, branded types, discriminated unions) and Node.js runtime (ESM/CJS, streams, CLI, graceful shutdown) |
+| Skill | `polyglot-dev:typescript-toolchain` | Build/bundling (tsc vs Vite/esbuild/tsup, ESM+CJS+d.ts), package ecosystem (npm/pnpm/yarn, semver, publishing), lint/format (Biome vs ESLint+Prettier), CI gates |
 | Agent | `polyglot-dev:code-reviewer` | Read-only subagent reviewing diffs for correctness, security, and language-specific pitfalls |
 | Agent | `polyglot-dev:test-runner` | Detects the repo's runner, runs tests/lint/type/coverage checks — the full suite or the subset related to changed files — and reports pass/fail with evidence |
 | Agent | `polyglot-dev:explorer` | Read-only code exploration: structure, call sites, stack detection before planning |

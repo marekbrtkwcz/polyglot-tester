@@ -116,30 +116,30 @@ not dominate. The graphql and observability groups are covered by A10/A11.
 
 | # | Prompt (as a user would type it) | Must fire | Must not dominate |
 | --- | --- | --- | --- |
-| A33 | "Should this Go domain type be an interface or a struct with embedding, and which map/slice layout fits best?" | `golang-design-and-data` | `idioms` |
-| A34 | "Give me a ready-to-paste Go snippet for an HTTP JSON server that reads env config and shuts down cleanly on SIGTERM" | `golang-how-to` | `web-and-apis` |
-| A35 | "We're starting a new Go CLI and gRPC service — should we pick cobra, viper, wire, or sqlc?" | `golang-libraries-and-patterns` | `golang-pkg-go-dev` |
-| A36 | "How do I vet a third-party Go module on pkg.go.dev before adding it to go.mod, and which community packages are safe bets?" | `golang-pkg-go-dev` | `dependency-audit` |
-| A37 | "Our Go worker crashed on a nil map write and tripped the race detector — harden it against panics and overflow" | `golang-safety` | `concurrency` |
-| A38 | "Team wants to pull in samber/lo and samber/oops in our Go codebase — when are they worth it vs overkill?" | `golang-samber-libs` | `golang-libraries-and-patterns` |
+| A33 | "Should this Go domain type be an interface or a struct with embedding, and which map/slice layout fits best?" | `golang-core` | `idioms` |
+| A34 | "Give me a ready-to-paste Go snippet for an HTTP JSON server that reads env config and shuts down cleanly on SIGTERM" | `golang-core` | `web-and-apis` |
+| A35 | "We're starting a new Go CLI and gRPC service — should we pick cobra, viper, wire, or sqlc?" | `golang-ecosystem` | `golang-ecosystem` |
+| A36 | "How do I vet a third-party Go module on pkg.go.dev before adding it to go.mod, and which community packages are safe bets?" | `golang-ecosystem` | `dependency-audit` |
+| A37 | "Our Go worker crashed on a nil map write and tripped the race detector — harden it against panics and overflow" | `golang-core` | `concurrency` |
+| A38 | "Team wants to pull in samber/lo and samber/oops in our Go codebase — when are they worth it vs overkill?" | `golang-ecosystem` | `golang-ecosystem` |
 
 ## Python-specific skills
 
 | # | Prompt (as a user would type it) | Must fire | Must not dominate |
 | --- | --- | --- | --- |
-| A39 | "Should we use Pydantic v2, attrs, or plain dataclasses to validate incoming webhook payloads in Python?" | `python-data-and-validation` | `python-typing` |
-| A40 | "How do I judge whether a PyPI package is healthy, and what are the go-to Python libraries for HTTP clients and CLIs?" | `python-ecosystem` | `dependency-audit` |
-| A41 | "Turn on mypy strict in our Python repo — fix the generic signatures, TypedDicts, and TypeGuard helpers" | `python-typing` | `python-data-and-validation` |
+| A39 | "Should we use Pydantic v2, attrs, or plain dataclasses to validate incoming webhook payloads in Python?" | `python-core` | `python-core` |
+| A40 | "How do I judge whether a PyPI package is healthy, and what are the go-to Python libraries for HTTP clients and CLIs?" | `python-core` | `dependency-audit` |
+| A41 | "Turn on mypy strict in our Python repo — fix the generic signatures, TypedDicts, and TypeGuard helpers" | `python-core` | `python-core` |
 
 ## TypeScript-specific skills
 
 | # | Prompt (as a user would type it) | Must fire | Must not dominate |
 | --- | --- | --- | --- |
-| A42 | "Publish our TypeScript library with both ESM, CJS, and .d.ts files — should we use tsc, tsup, or Vite?" | `typescript-build-and-bundling` | `typescript-ecosystem-and-packages` |
-| A43 | "Should we switch our JS monorepo from npm to pnpm, fix our package.json exports map, and publish with provenance?" | `typescript-ecosystem-and-packages` | `typescript-build-and-bundling` |
-| A44 | "Replace ESLint and Prettier with Biome in our TypeScript repo and wire a failing CI gate plus pre-commit hook" | `typescript-lint-format-tooling` | `ci-cd` |
-| A45 | "Stream a 2 GB CSV through our Node.js TypeScript CLI and shut down cleanly on SIGINT without dropping buffers" | `typescript-node-runtime` | `web-and-apis` |
-| A46 | "Replace the `any` casts in our TypeScript API client with discriminated unions, branded IDs, and custom type guards" | `typescript-typing-advanced` | `idioms` |
+| A42 | "Publish our TypeScript library with both ESM, CJS, and .d.ts files — should we use tsc, tsup, or Vite?" | `typescript-toolchain` | `typescript-toolchain` |
+| A43 | "Should we switch our JS monorepo from npm to pnpm, fix our package.json exports map, and publish with provenance?" | `typescript-toolchain` | `typescript-toolchain` |
+| A44 | "Replace ESLint and Prettier with Biome in our TypeScript repo and wire a failing CI gate plus pre-commit hook" | `typescript-toolchain` | `ci-cd` |
+| A45 | "Stream a 2 GB CSV through our Node.js TypeScript CLI and shut down cleanly on SIGINT without dropping buffers" | `typescript-core` | `web-and-apis` |
+| A46 | "Replace the `any` casts in our TypeScript API client with discriminated unions, branded IDs, and custom type guards" | `typescript-core` | `idioms` |
 
 ## Merged groups
 

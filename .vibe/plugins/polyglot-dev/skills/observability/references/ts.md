@@ -54,4 +54,4 @@ const log = logger.child({ requestId });
 ## Related
 
 - Knowledge `javascript-typescript` — JS/TS toolchain and conventions: package managers, Biome linting, tsconfig strictness, everyday commands.
-- `typescript-node-runtime` — process lifecycle, signals, env validation.
+- `typescript-core` — process lifecycle, signals, env validation.

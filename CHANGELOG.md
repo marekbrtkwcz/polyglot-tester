@@ -4,6 +4,17 @@ All notable changes to the polyglot-dev plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning is semantic.
 
+## [Unreleased]
+
+### Breaking
+
+- Consolidated 14 language-specific skills into 5 (skill count 43 → 34):
+  - `golang-design-and-data` + `golang-how-to` + `golang-safety` → `golang-core`
+  - `golang-libraries-and-patterns` + `golang-pkg-go-dev` + `golang-samber-libs` → `golang-ecosystem`
+  - `typescript-typing-advanced` + `typescript-node-runtime` → `typescript-core`
+  - `typescript-build-and-bundling` + `typescript-ecosystem-and-packages` + `typescript-lint-format-tooling` → `typescript-toolchain`
+  - `python-typing` + `python-data-and-validation` + `python-ecosystem` → `python-core`
+
 ## [3.0.0] - 2026-12-01
 
 ### Breaking

@@ -64,4 +64,4 @@ addopts = "-q --tb=short"
 - <https://docs.python.org/3/whatsnew/> — per-version changes; read before upgrading.
 - <https://peps.python.org/pep-0008/> — style guide (PEP 8).
 - <https://peps.python.org/pep-0020/> — Zen of Python (`import this`).
-- <https://pypi.org> — package index (pair with the `python-ecosystem` skill for evaluating packages).
+- <https://pypi.org> — package index (pair with the `python-core` skill for evaluating packages).
