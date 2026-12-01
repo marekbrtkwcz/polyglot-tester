@@ -181,3 +181,11 @@ def test_main_in_process_blocks_wip_and_env_gate(monkeypatch):
     ok = json.dumps({"command": 'git commit -m "Add feature"'})
     assert run_main(monkeypatch, ok) == 0
     assert run_main(monkeypatch, json.dumps({})) == 0
+
+
+def test_blocks_wip_through_git_global_options():
+    assert wip_guard.is_wip_commit('git -C repo commit -m "WIP: x"') is True
+    assert wip_guard.is_wip_commit('git -C "my repo" commit -am "wip fix"') is True
+    assert wip_guard.is_wip_commit('git -c user.name=bot commit -m "[WIP] x"') is True
+    assert wip_guard.is_wip_commit('git.exe commit -m "DO NOT MERGE"') is True
+    assert wip_guard.is_wip_commit('git --no-pager commit -m "Add feature"') is False

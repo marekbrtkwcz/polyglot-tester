@@ -145,9 +145,10 @@ Deliberate overrides via environment variables:
 (see the destructive-command guard). When the command
 contains `git add` or `git commit`, it scans the staged diff, unstaged diff,
 and untracked files (skipping lockfiles and minified bundles) for likely
-secrets: AWS keys, GitHub/Slack/Stripe/Google tokens, private key blocks, and
-generic `api_key`/`secret`/`token` assignments. Findings are reported masked
-(first/last characters only) and the command is blocked.
+secrets: AWS keys, GitHub/Slack/Stripe/Google tokens, private key blocks,
+database/broker connection strings with credentials, GCP service account key
+IDs, and generic `api_key`/`secret`/`token` assignments. Findings are reported
+masked (first/last characters only) and the command is blocked.
 
 The same script runs before `write_file` and `edit` calls: the text about to
 be written (`content`, or `new_string` for edits) is scanned with the same
@@ -231,10 +232,13 @@ and a pinned markdownlint pass over all docs — on every push and pull request
 - Activation collisions: `evals/collision-cases.md` lists the highest-risk
   near-neighbour skill pairs with the intended winner — re-run those cases
   when any description in a pair changes.
-- Skill activation: `evals/activation-cases.md` defines must-fire cases and
-  the before/after gate — a description edit needs a green gate (no
-  regression, no unintended leak), a body-only edit needs the substance
-  criteria to hold.
+- Skill activation: `evals/activation-cases.md` defines must-fire cases for
+  all 45 skills and the before/after gate — a description edit needs a green
+  gate (no regression, no unintended leak), a body-only edit needs the
+  substance criteria to hold. Run `scripts/eval_skill_matching.py --top 3` for
+  the deterministic lexical baseline, or `scripts/eval_skill_llm.py` (with
+  `MISTRAL_API_KEY` or `OPENAI_API_KEY`) to score cases against a live model
+  and write a report to `evals/runs/`.
 
 ### Adding your own skill
 

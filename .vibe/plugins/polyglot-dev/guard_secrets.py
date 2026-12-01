@@ -31,17 +31,30 @@ Environment override: POLYGLOT_SECRETS_DISABLED=1 disables every block
 (only the exact value "1" counts).
 """
 
-import json
 import os
 import re
 import subprocess
 import sys
 
 try:
-    from guard_destructive import extract_command, segment_after, strip_commit_messages
+    from guard_destructive import (
+        EMPTY,
+        GIT,
+        extract_command,
+        read_payload,
+        segment_after,
+        strip_commit_messages,
+    )
 except ImportError:  # pragma: no cover - hook always runs from the plugin dir
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from guard_destructive import extract_command, segment_after, strip_commit_messages
+    from guard_destructive import (
+        EMPTY,
+        GIT,
+        extract_command,
+        read_payload,
+        segment_after,
+        strip_commit_messages,
+    )
 
 
 SECRET_PATTERNS = [
@@ -89,11 +102,23 @@ SECRET_PATTERNS = [
     ),
     ("Anthropic key", re.compile(r"\bsk-ant-[A-Za-z0-9_\-]{20,}\b")),
     ("HuggingFace token", re.compile(r"\bhf_[A-Za-z0-9]{30,}\b")),
+    (
+        "connection string with credentials",
+        re.compile(
+            r"\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|rediss?|amqps?)://"
+            r"[^/\s:@]*:(?!\$\{|<|changeme\b|password\b|pass\b|secret\b|example\b|your_)"
+            r"[^\s@/$<>{}\"']{8,}@[^\s/\"']+"
+        ),
+    ),
+    (
+        "GCP service account key ID",
+        re.compile(r'"private_key_id"\s*:\s*"[0-9a-f]{40}"'),
+    ),
 ]
 
-GIT_TRIGGER = re.compile(r"\bgit\s+(?:add|commit)\b")
-GIT_ADD = re.compile(r"\bgit\s+add\b")
-GIT_COMMIT = re.compile(r"\bgit\s+commit\b")
+GIT_TRIGGER = re.compile(GIT + r"(?:add|commit)\b")
+GIT_ADD = re.compile(GIT + r"add\b")
+GIT_COMMIT = re.compile(GIT + r"commit\b")
 
 SKIP_PATHS = re.compile(
     r"(?:^|/)(?:package-lock\.json|pnpm-lock\.yaml|yarn\.lock|go\.sum|Cargo\.lock|"
@@ -105,6 +130,7 @@ def git_output(args, cwd=None):
     try:
         result = subprocess.run(
             ["git", *args],
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
             cwd=cwd,
@@ -257,28 +283,6 @@ def scan_written_text(payload):
     if path and SKIP_PATHS.search(path.replace("\\", "/")):
         return []
     return find_secrets("\n".join(written))
-
-
-EMPTY = object()  # sentinel: stdin was empty, not merely unparseable
-
-
-def read_payload():
-    """Read the hook payload from stdin.
-
-    Returns EMPTY when stdin has no payload at all, None on unparseable
-    input. Empty stdin fails closed in main(): the hook runner always
-    sends a JSON payload, so empty stdin means this process is the
-    fallback interpreter in a `python x || python3 x` chain re-running
-    the guard after the payload was consumed — allowing that would
-    bypass the guard. Unparseable non-empty input fails open.
-    """
-    raw = sys.stdin.read()
-    if not raw.strip():
-        return EMPTY
-    try:
-        return json.loads(raw)
-    except Exception:  # noqa: BLE001 - fail open, never brick the session
-        return None
 
 
 def run_payload(payload):

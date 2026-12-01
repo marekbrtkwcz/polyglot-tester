@@ -23,7 +23,6 @@ Environment override: POLYGLOT_PREPUSH_DISABLED=1 disables the checks
 """
 
 import importlib.util
-import json
 import os
 import re
 import subprocess
@@ -31,12 +30,12 @@ import sys
 from pathlib import Path
 
 try:
-    from guard_destructive import extract_command
+    from guard_destructive import EMPTY, GIT, extract_command, read_payload
 except ImportError:  # pragma: no cover - hook always runs from the plugin dir
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from guard_destructive import extract_command
+    from guard_destructive import EMPTY, GIT, extract_command, read_payload
 
-GIT_PUSH = re.compile(r"\bgit\s+push\b")
+GIT_PUSH = re.compile(GIT + r"push\b")
 # --force/--force-with-lease (with or without =ref), the short -f, --delete,
 # and the :ref delete refspec: all are the destructive guard's job.
 FORCE_PUSH = re.compile(r"--force(?:-with-lease(?:=\S*)?)?|\s-f\b|--delete|\s:\S+")
@@ -90,6 +89,7 @@ def run_checks(repo_root):
         try:
             proc = subprocess.run(
                 cmd,
+                stdin=subprocess.DEVNULL,
                 capture_output=True,
                 text=True,
                 cwd=repo_root,
@@ -101,27 +101,6 @@ def run_checks(repo_root):
         except Exception as exc:  # noqa: BLE001 - fail open
             results.append((label, True, f"skipped ({exc})"))
     return results
-
-
-EMPTY = object()  # sentinel: stdin was empty, not merely unparseable
-
-
-def read_payload():
-    """Read the hook payload from stdin; EMPTY on empty stdin.
-
-    Empty stdin fails closed in main(): the hook runner always sends a
-    JSON payload, so empty stdin means this process is the fallback
-    interpreter in a `python x || python3 x` chain re-running the hook
-    after the payload was consumed — allowing that would bypass the
-    guards. Unparseable non-empty input fails open.
-    """
-    raw = sys.stdin.read()
-    if not raw.strip():
-        return EMPTY
-    try:
-        return json.loads(raw)
-    except Exception:  # noqa: BLE001 - fail open
-        return None
 
 
 def run_payload(payload):

@@ -18,18 +18,29 @@ Environment override: POLYGLOT_WIP_DISABLED=1 disables every block
 (only the exact value "1" counts).
 """
 
-import json
 import os
 import re
 import sys
 
 try:
-    from guard_destructive import extract_command, segment_after
+    from guard_destructive import (
+        EMPTY,
+        GIT,
+        extract_command,
+        read_payload,
+        segment_after,
+    )
 except ImportError:  # pragma: no cover - hook always runs from the plugin dir
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from guard_destructive import extract_command, segment_after
+    from guard_destructive import (
+        EMPTY,
+        GIT,
+        extract_command,
+        read_payload,
+        segment_after,
+    )
 
-GIT_COMMIT = re.compile(r"\bgit\s+commit\b")
+GIT_COMMIT = re.compile(GIT + r"commit\b")
 
 # -m "msg" / -m 'msg' / -m msg / --message=... / --message "..."
 # Combined short flags count too: -am "msg" is `git commit -a -m "msg"`.
@@ -100,27 +111,6 @@ def is_wip_commit(command):
         if subject and WIP_SUBJECT.match(subject):
             return True
     return False
-
-
-EMPTY = object()  # sentinel: stdin was empty, not merely unparseable
-
-
-def read_payload():
-    """Read the hook payload from stdin; EMPTY on empty stdin.
-
-    Empty stdin fails closed in main(): the hook runner always sends a
-    JSON payload, so empty stdin means this process is the fallback
-    interpreter in a `python x || python3 x` chain re-running the guard
-    after the payload was consumed — allowing that would bypass the
-    guard. Unparseable non-empty input fails open.
-    """
-    raw = sys.stdin.read()
-    if not raw.strip():
-        return EMPTY
-    try:
-        return json.loads(raw)
-    except Exception:  # noqa: BLE001 - fail open
-        return None
 
 
 def run_payload(payload):

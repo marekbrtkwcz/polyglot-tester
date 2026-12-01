@@ -66,6 +66,10 @@ def stage(repo, name, content):
         "legacy = sk-" + "b" * 48,
         "anthropic = sk-ant-" + "c" * 30,
         "hf = hf_" + "d" * 34,
+        "DATABASE_URL=postgres://admin:s3cr3tP4ssw0rd@db.prod.internal:5432/app",
+        "MONGO_URI=mongodb+srv://app:MyRealPass123!@cluster0.abc.mongodb.net/prod",
+        "REDIS_URL=redis://:r3d1sAuthT0ken99@cache.internal:6379/0",
+        '{"private_key_id": "0123456789abcdef0123456789abcdef01234567"}',
     ],
 )
 def test_find_secrets_detects_known_patterns(text):
@@ -79,6 +83,12 @@ def test_find_secrets_detects_known_patterns(text):
         "api_key = changeme",
         "token = ${ENV_TOKEN}",
         "-----BEGIN CERTIFICATE-----",
+        "postgres://user:pass@localhost:5432/db",
+        "postgres://user:password@localhost:5432/db",
+        "postgres://user:${DB_PASS}@localhost:5432/db",
+        "postgres://user:<password>@localhost:5432/db",
+        "postgres://localhost:5432/db",
+        '{"private_key_id": "not-a-40-char-hex-id"}',
     ],
 )
 def test_find_secrets_ignores_non_secrets(text):
@@ -391,3 +401,23 @@ def test_diff_and_untracked_helpers_skip_lockfiles(repo):
     text = secrets_guard.untracked_text(str(repo))
     assert "api_key" not in text
     assert "hello" in text
+
+
+@pytest.mark.parametrize(
+    "cmd",
+    [
+        "git -C repo commit -m init",
+        'git -C "my repo" add .',
+        "git.exe commit -am fix",
+        "git --no-pager add config.py",
+        "git -c user.name=bot commit -m init",
+    ],
+)
+def test_git_global_options_still_trigger_secrets_guard(cmd):
+    assert secrets_guard.GIT_TRIGGER.search(cmd), cmd
+
+
+def test_commit_stages_worktree_sees_through_git_global_options():
+    assert secrets_guard.commit_stages_worktree('git -C repo commit -am "fix"') is True
+    assert secrets_guard.commit_stages_worktree('git.exe commit --all -m "fix"') is True
+    assert secrets_guard.commit_stages_worktree('git -C repo commit -m "fix"') is False

@@ -24,11 +24,18 @@ def test_load_skills_reads_every_skill_description():
 def test_parse_cases_reads_both_case_files():
     activation = esm.parse_cases(esm.EVALS / "activation-cases.md")
     collision = esm.parse_cases(esm.EVALS / "collision-cases.md")
-    assert len(activation) == 24
+    assert len(activation) == 46
     assert len(collision) == 15
     assert activation[0]["winner"] == "feature-workflow"
     assert collision[0]["winner"] == "error-handling"
     assert all(c["prompt"] and c["id"] for c in activation + collision)
+
+
+def test_every_skill_has_at_least_one_must_fire_case():
+    skills = set(esm.load_skills())
+    covered = {c["winner"] for c in esm.parse_cases(esm.EVALS / "activation-cases.md")}
+    missing = sorted(skills - covered)
+    assert not missing, f"skills missing from activation-cases.md: {missing}"
 
 
 def test_rank_puts_language_named_twin_on_top():
@@ -64,10 +71,11 @@ def test_rank_ignores_single_shared_token():
 def test_main_outputs_valid_json_with_all_cases():
     result = subprocess.run(
         [sys.executable, str(SCRIPT), "--top", "1"],
+        stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
         check=True,
     )
     data = json.loads(result.stdout)
-    assert len(data) == 39
+    assert len(data) == 61
     assert all("mechanical_pick" in case and "winner_rank" in case for case in data)

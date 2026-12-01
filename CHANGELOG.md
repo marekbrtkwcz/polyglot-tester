@@ -4,6 +4,32 @@ All notable changes to the polyglot-dev plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning is semantic.
 
+## [Unreleased]
+
+### Added
+
+- `guard_secrets.py`: detects database/broker connection strings carrying
+  credentials (`postgres://`, `mongodb+srv://`, `redis://`, `mysql://`,
+  `amqp://`, ignoring common placeholders) and GCP service account JSON
+  `private_key_id` fields.
+- Eval coverage completed to 45/45 skills: added 22 must-fire activation
+  cases (`A25`–`A46`) in `evals/activation-cases.md`, enforced by
+  `test_every_skill_has_at_least_one_must_fire_case` in
+  `tests/test_eval_skill_matching.py`.
+- `scripts/eval_skill_llm.py`: optional stdlib-only LLM skill-selection
+  evaluator (OpenAI-compatible / Mistral API, 3 trials per case) that
+  generates markdownlint-clean run reports for `evals/runs/`.
+
+### Fixed
+
+- Unified `GIT` global-option matching (`git -C`, `git -c`, `--no-pager`,
+  `git.exe`) across `guard_secrets.py`, `guard_commit_message.py`, and
+  `prepush_checks.py`, and deduplicated `EMPTY` / `read_payload()` into
+  `guard_destructive.py`.
+- Passed `stdin=subprocess.DEVNULL` in `guard_secrets.py` and
+  `prepush_checks.py` subprocess calls to avoid Windows headless `WinError 6`
+  handle-inheritance failures.
+
 ## [2.0.0] - 2026-11-27
 
 ### Breaking

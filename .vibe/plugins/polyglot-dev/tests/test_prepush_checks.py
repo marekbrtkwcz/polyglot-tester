@@ -153,3 +153,11 @@ def test_missing_pytest_fails_open(monkeypatch):
     for label, ok, output in pytest_results:
         assert ok is True, (label, output)
         assert "pytest not installed" in output
+
+
+def test_git_push_sees_through_global_options():
+    assert prepush.GIT_PUSH.search("git -C repo push origin main")
+    assert prepush.GIT_PUSH.search('git -C "my repo" push origin main')
+    assert prepush.GIT_PUSH.search("git.exe push origin main")
+    assert prepush.GIT_PUSH.search("git --no-pager push origin main")
+    assert not prepush.GIT_PUSH.search("git -C repo commit -m x")
