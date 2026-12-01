@@ -14,15 +14,26 @@ code:
 
 Comments and string literals that merely mention these patterns (e.g. a
 test asserting that eval is blocked) are skipped when the line is clearly
-a comment. Fail-open on anything unreadable.
+a comment. Test files are skipped for the more false-positive-prone rules.
+Fail-open on anything unreadable.
+
+One deliberate exception: an EMPTY stdin fails closed — the hook runner
+always sends a JSON payload, so empty stdin means this process is the
+fallback interpreter in a `python x || python3 x` chain whose first run
+already consumed the payload.
 
 Environment override: POLYGLOT_CODE_PATTERNS_DISABLED=1 disables blocks.
 """
 
-import json
 import os
 import re
 import sys
+
+try:
+    from guard_destructive import EMPTY, read_payload as _read_payload
+except ImportError:  # pragma: no cover - hook always runs from the plugin dir
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from guard_destructive import EMPTY, read_payload as _read_payload
 
 # (label, regex, languages) — languages=None means all
 PATTERNS = [
@@ -82,6 +93,14 @@ PATTERNS = [
     ),
 ]
 
+# Patterns that are noisy in test files / fixtures — skipped there
+TEST_SENSITIVE_LABELS = {
+    "hardcoded password",
+    "hardcoded api_key/secret with literal value",
+    "TypeScript 'any' without justification comment",
+    "SQL string concatenation",
+}
+
 # Placeholder values that are clearly not real secrets
 PLACEHOLDER_VALUES = {
     "changeme",
@@ -117,15 +136,17 @@ FILE_LANG = {
     ".php": "php",
 }
 
+TEST_FILE_PATTERN = re.compile(
+    r"(^|[\/])(test_|tests|__tests__|spec|fixtures?|conftest|mock)[\/]"
+    r"|\.(test|spec|fixture)\.\w+$"
+    r"|(^|[\/])tests?\.py$",
+    re.IGNORECASE,
+)
+
 
 def read_payload():
-    try:
-        raw = sys.stdin.read()
-        if not raw.strip():
-            return None
-        return json.loads(raw)
-    except Exception:
-        return None
+    """Read hook payload; EMPTY sentinel on empty stdin (fail-closed in main)."""
+    return _read_payload()
 
 
 def detect_lang(file_path):
@@ -133,6 +154,10 @@ def detect_lang(file_path):
         if file_path.endswith(ext):
             return lang
     return None
+
+
+def is_test_file(file_path):
+    return bool(TEST_FILE_PATTERN.search(file_path or ""))
 
 
 def is_comment_or_string(line):
@@ -145,16 +170,19 @@ def looks_like_placeholder(value):
     return any(p in v for p in PLACEHOLDER_VALUES)
 
 
-def scan_code(text, lang):
+def scan_code(text, lang, file_path=""):
     """Return list of (line_number, label, line_text) findings."""
     findings = []
     if not text:
         return findings
+    skip_test_sensitive = is_test_file(file_path)
     for i, line in enumerate(text.splitlines(), 1):
         if is_comment_or_string(line):
             continue
         for label, regex, langs in PATTERNS:
             if langs and lang and lang not in langs:
+                continue
+            if skip_test_sensitive and label in TEST_SENSITIVE_LABELS:
                 continue
             if regex.search(line):
                 # Skip placeholder-looking credential assignments
@@ -183,11 +211,10 @@ def extract_content(payload):
     return file_path, ""
 
 
-def main():
+def run_payload(payload):
+    """Run code-pattern checks against an already-read payload."""
     if os.environ.get("POLYGLOT_CODE_PATTERNS_DISABLED") == "1":
         return 0
-
-    payload = read_payload()
     if not payload:
         return 0
 
@@ -196,7 +223,7 @@ def main():
         return 0
 
     lang = detect_lang(file_path)
-    findings = scan_code(text, lang)
+    findings = scan_code(text, lang, file_path)
     if not findings:
         return 0
 
@@ -209,6 +236,22 @@ def main():
         lines.append(f"  ... and {len(findings) - 10} more")
     sys.stderr.write("\n".join(lines) + "\n")
     return 1
+
+
+def main():
+    payload = read_payload()
+    if payload is EMPTY:
+        # Fail-closed: empty stdin means this is the fallback interpreter in
+        # a `python x || python3 x` chain whose first run already consumed
+        # the payload. Allowing it would bypass the guard.
+        sys.stderr.write(
+            "blocked by polyglot-dev code-pattern guard: empty stdin, no "
+            "payload to inspect (fail-closed)\n"
+        )
+        return 1
+    if payload is None:
+        return 0  # unparseable non-empty input fails open
+    return run_payload(payload)
 
 
 if __name__ == "__main__":

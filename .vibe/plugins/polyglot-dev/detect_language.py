@@ -62,32 +62,31 @@ def find_markers(cwd):
         if os.path.isfile(path):
             found[name] = info
 
-    # Shallow subdir scan for monorepos
+    # Shallow subdir scan for monorepos — walk ALL subdirectories up to
+    # MAX_SUBDIR_DEPTH levels deep, not just the first child at each level.
     try:
-        for entry in os.listdir(cwd):
-            if entry.startswith("."):
-                continue
-            sub = os.path.join(cwd, entry)
-            if not os.path.isdir(sub):
-                continue
-            for depth in range(MAX_SUBDIR_DEPTH):
-                for name, info in SUBDIR_MARKERS.items():
-                    path = os.path.join(sub, name)
-                    if os.path.isfile(path):
-                        key = f"{entry}/{name}"
-                        found[key] = info
-                # go one level deeper
-                try:
-                    children = [
-                        os.path.join(sub, e)
-                        for e in os.listdir(sub)
-                        if not e.startswith(".") and os.path.isdir(os.path.join(sub, e))
-                    ]
-                except OSError:
-                    break
-                if not children:
-                    break
-                sub = children[0]  # follow first subdir only, shallow scan
+
+        def _scan_dir(base, rel, depth):
+            if depth > MAX_SUBDIR_DEPTH:
+                return
+            try:
+                entries = sorted(os.listdir(base))
+            except OSError:
+                return
+            for name, info in SUBDIR_MARKERS.items():
+                path = os.path.join(base, name)
+                if os.path.isfile(path):
+                    found[f"{rel}/{name}" if rel else name] = info
+            if depth == MAX_SUBDIR_DEPTH:
+                return
+            for entry in entries:
+                if entry.startswith("."):
+                    continue
+                sub = os.path.join(base, entry)
+                if os.path.isdir(sub):
+                    _scan_dir(sub, f"{rel}/{entry}" if rel else entry, depth + 1)
+
+        _scan_dir(cwd, "", 0)
     except OSError:
         pass
 

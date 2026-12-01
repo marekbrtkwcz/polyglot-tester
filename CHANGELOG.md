@@ -6,6 +6,23 @@ versioning is semantic.
 
 ## [Unreleased]
 
+### Fixed
+
+- `guard_code_patterns.py`: empty stdin now fails closed (EMPTY sentinel),
+  matching guard_all.py/guard_secrets.py — a fallback interpreter in the
+  `python x || python3 x` chain can no longer bypass a block with exit 0.
+- Merged the two write_file/edit hooks into one `polyglot-dev-write-guards`
+  hook (`guard_writes.py`) that runs secrets + code-pattern checks in a
+  single process, eliminating the two-process bypass window.
+- `detect_language.py`: monorepo subdir scan now walks ALL subdirectories
+  recursively (was: only the first child at each depth).
+- `guard_code_patterns.py`: test files (test_*, *.spec.ts, fixtures, ...)
+  skip false-positive-prone rules (hardcoded credentials, TS `any`, SQL
+  concatenation); eval/exec and unsafe deserialization still flagged.
+- README: hook table and prose updated to `polyglot-dev-write-guards`;
+  "all 43 skills" → "all 36 skills". mutation.yml now covers
+  guard_code_patterns.py, guard_writes.py, and detect_language.py.
+
 ### Added
 
 - `project-templates` skill: four starter templates (API service, CLI tool,

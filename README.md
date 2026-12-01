@@ -87,7 +87,7 @@ mistyped `rm -rf` or force-push is blocked with an explanation, never executed.
 Each tool call spawns ONE Python process: `hooks.toml` declares a `pre_tool`
 hook for all shell tools (`polyglot-dev-guards` → `guard_all.py`, which reads
 the payload once and runs every check described below) and a separate one for
-file writes (`polyglot-dev-secrets-in-files` → `guard_secrets.py`) — a call
+file writes (`polyglot-dev-write-guards` → `guard_writes.py`, running guard_secrets + guard_code_patterns) — a call
 is either a shell command or a file write, never both. File contents are
 never parsed as shell commands (`extract_command` skips `content`/`path`/
 `new_string`/`old_string` keys).
@@ -134,7 +134,7 @@ Deliberate overrides via environment variables:
 
 ## The secrets guard
 
-`guard_secrets.py` also runs as a `pre_tool` hook on every shell tool
+`guard_secrets.py` also runs inside `guard_all.py` on every shell tool
 (see the destructive-command guard). When the command
 contains `git add` or `git commit`, it scans the staged diff, unstaged diff,
 and untracked files (skipping lockfiles and minified bundles) for likely
@@ -226,7 +226,7 @@ and a pinned markdownlint pass over all docs — on every push and pull request
   near-neighbour skill pairs with the intended winner — re-run those cases
   when any description in a pair changes.
 - Skill activation: `evals/activation-cases.md` defines must-fire cases for
-  all 43 skills and the before/after gate — a description edit needs a green
+  all 36 skills and the before/after gate — a description edit needs a green
   gate (no regression, no unintended leak), a body-only edit needs the
   substance criteria to hold. Run `scripts/eval_skill_matching.py --top 3` for
   the deterministic lexical baseline, or `scripts/eval_skill_llm.py` (with

@@ -189,3 +189,25 @@ class TestMain:
         assert "golang-core" in ctx
         assert "python-core" in ctx
         assert "typescript-core" in ctx
+
+
+class TestMonorepoMultiSubdir:
+    def test_scans_all_sibling_subdirs(self, tmp_path):
+        (tmp_path / "services").mkdir()
+        api = tmp_path / "services" / "api"
+        web = tmp_path / "services" / "web"
+        api.mkdir(parents=True)
+        web.mkdir(parents=True)
+        (api / "go.mod").write_text("module api")
+        (web / "package.json").write_text("{}")
+        found = dl.find_markers(str(tmp_path))
+        keys = list(found.keys())
+        assert any("api/go.mod" in k for k in keys), f"missing api: {keys}"
+        assert any("web/package.json" in k for k in keys), f"missing web: {keys}"
+
+    def test_deep_nesting(self, tmp_path):
+        deep = tmp_path / "a" / "b"
+        deep.mkdir(parents=True)
+        (deep / "pyproject.toml").write_text("[project]")
+        found = dl.find_markers(str(tmp_path))
+        assert any("pyproject.toml" in k for k in found)

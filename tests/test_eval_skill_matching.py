@@ -54,7 +54,9 @@ def test_rank_puts_language_named_twin_on_top():
     ranking = esm.rank("the quick brown fox jumps over the lazy dog", skills, doc_freq)
     assert all(score == 0.0 for score, _, _ in ranking)
     ranking = esm.rank(
-        "error chaining domain error types expected vs unexpected failures logging discipline", skills, doc_freq
+        "error chaining domain error types expected vs unexpected failures logging discipline",
+        skills,
+        doc_freq,
     )
     assert ranking[0][1] == "error-handling"
 

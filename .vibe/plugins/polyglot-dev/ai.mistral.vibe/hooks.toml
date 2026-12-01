@@ -6,17 +6,10 @@ command = "python guard_all.py || python3 guard_all.py || py -3 guard_all.py"
 strict = true
 
 [[hooks]]
-name = "polyglot-dev-secrets-in-files"
+name = "polyglot-dev-write-guards"
 type = "pre_tool"
 match = "re:write_file|edit"
-command = "python guard_secrets.py || python3 guard_secrets.py || py -3 guard_secrets.py"
-strict = true
-
-[[hooks]]
-name = "polyglot-dev-code-patterns"
-type = "pre_tool"
-match = "re:write_file|edit"
-command = "python guard_code_patterns.py || python3 guard_code_patterns.py || py -3 guard_code_patterns.py"
+command = "python guard_writes.py || python3 guard_writes.py || py -3 guard_writes.py"
 strict = true
 
 [[hooks]]

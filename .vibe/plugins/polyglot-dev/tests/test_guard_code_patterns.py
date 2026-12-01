@@ -115,9 +115,9 @@ class TestMain:
         assert code == 0
         assert err == ""
 
-    def test_empty_stdin_fails_open(self, monkeypatch):
+    def test_empty_stdin_fails_closed(self, monkeypatch):
         code, err = _run(monkeypatch, "")
-        assert code == 0
+        assert code == 1  # fail-closed on empty stdin
 
     def test_invalid_json_fails_open(self, monkeypatch):
         code, err = _run(monkeypatch, "not json")
@@ -145,3 +145,34 @@ class TestMain:
         code, err = _run(monkeypatch, _payload("x.py", content))
         assert code == 1
         assert "3 issue" in err
+
+
+class TestFailClosed:
+    def test_empty_stdin_fails_closed(self, monkeypatch):
+        monkeypatch.setattr("sys.stdin", io.StringIO(""))
+        err = io.StringIO()
+        monkeypatch.setattr("sys.stderr", err)
+        assert gcp.main() == 1
+        assert "fail-closed" in err.getvalue()
+
+
+class TestTestFileSkipping:
+    def test_test_file_skips_sensitive_patterns(self):
+        f = gcp.scan_code(
+            'password = "abc12345"\napi_key = "xyz98765"\n',
+            "python",
+            "tests/test_auth.py",
+        )
+        assert not any("hardcoded" in x[1] for x in f)
+
+    def test_non_test_file_flags_hardcoded(self):
+        f = gcp.scan_code('password = "abc12345"', "python", "app/config.py")
+        assert any("hardcoded" in x[1] for x in f)
+
+    def test_test_file_still_flags_eval(self):
+        f = gcp.scan_code("eval(x)", "python", "tests/test_bad.py")
+        assert any("eval" in x[1] for x in f)
+
+    def test_spec_file_skipped(self):
+        f = gcp.scan_code(": any", "typescript", "src/foo.spec.ts")
+        assert not any("any" in x[1] for x in f)
