@@ -17,11 +17,11 @@ and a safety hook that blocks destructive shell commands before they run.
    loop: plan → failing test → implementation → verification → review.
 3. **Let the right skill load itself**: when the task touches Go, Python, or
    TypeScript code, the matching topic skill (e.g. `error-handling`,
-   `logging`, `web-and-apis`) activates on its own and reads the
+   `observability`, `web-and-apis`) activates on its own and reads the
    language-specific `references/` file — you don't need to name a language.
-4. **Review before merging**: ask for a review and the `code-review-polyglot`
+4. **Review before merging**: ask for a review and the `code-review`
    checklist plus the `code-reviewer` agent produce a severity-ranked verdict.
-5. **Ship it**: `git-workflow-polyglot` for the branch/commit/PR flow,
+5. **Ship it**: `git-workflow` for the branch/commit/PR flow,
    `release-and-changelog` for versioning and release notes.
 
 The `polyglot-dev-guards` hook is active from the first run — a
@@ -32,36 +32,34 @@ mistyped `rm -rf` or force-push is blocked with an explanation, never executed.
 | Component | Name | What it does |
 | --- | --- | --- |
 | Skill | `polyglot-dev:feature-workflow` | End-to-end delivery loop: understand → plan → test-first implement → verify → review → hand off |
-| Skill | `polyglot-dev:testing` | Writing and running tests per language: framework detection, structure, deterministic data, coverage; per-language depth in the skill's `references/` files, loaded on demand |
-| Skill | `polyglot-dev:unit-testing-polyglot` | The fast isolated layer per language: Vitest/Jest, pytest, Go table-driven tests, mocks, single-test runs |
-| Skill | `polyglot-dev:code-review-polyglot` | Per-language review checklists (JS/TS, Python, Go) with a severity-ranked verdict format |
-| Skill | `polyglot-dev:debugging-polyglot` | Failure classification, reproduction loop, and per-language debugging guidance |
-| Skill | `polyglot-dev:git-workflow-polyglot` | Day-to-day git: commit conventions, branching, PRs, rebase, bisect, recovery |
+| Skill | `polyglot-dev:testing` | Writing and running tests per language: fast isolated unit tests, mocks, framework detection, structure, deterministic data, single-test runs, coverage; per-language depth in the skill's `references/` files, loaded on demand |
+| Skill | `polyglot-dev:code-review` | Per-language review checklists (JS/TS, Python, Go) with a severity-ranked verdict format |
+| Skill | `polyglot-dev:debugging` | Failure classification, reproduction loop, and per-language debugging guidance |
+| Skill | `polyglot-dev:git-workflow` | Day-to-day git: commit conventions, branching, PRs, rebase, bisect, recovery |
 | Skill | `polyglot-dev:release-and-changelog` | Semver, Keep a Changelog, tagging, release notes from a diff, rollback plan |
 | Skill | `polyglot-dev:dependency-audit` | Vulnerability and outdated-dependency audits per language (npm audit, pip-audit, govulncheck) |
 | Skill | `polyglot-dev:database` | Store choice, safe queries, transactions, expand/contract migrations, pooling across JS/TS, Python, Go; per-language depth (drivers, ORMs, tools) in the skill's `references/` files, loaded on demand |
-| Skill | `polyglot-dev:api-design-polyglot` | Resource modeling, status codes, error envelopes, pagination, versioning, breaking-change policy |
-| Skill | `polyglot-dev:auth-polyglot` | Passwords (argon2/bcrypt), sessions, JWT, OAuth2/OIDC+PKCE, authorization, MFA across all three languages |
-| Skill | `polyglot-dev:accessibility-polyglot` | WCAG 2.2 AA: semantics, keyboard, screen readers, axe-core per stack, manual sign-off |
-| Skill | `polyglot-dev:i18n-polyglot` | Message catalogs, ICU plurals, Intl/Babel/x-text formatting, RTL, pseudo-localization |
-| Skill | `polyglot-dev:events-and-queues-polyglot` | Kafka/SQS/RabbitMQ, idempotent consumers, backoff+DLQ, message contracts, async testing |
-| Skill | `polyglot-dev:observability-polyglot` | Structured logs, RED/USE metrics, traces, correlation IDs, symptom-based alerting per language |
-| Skill | `polyglot-dev:docs-polyglot` | READMEs, docstrings, ADRs, API docs, changelogs — docs a new teammate can follow verbatim |
+| Skill | `polyglot-dev:api-design` | Resource modeling, status codes, error envelopes, pagination, versioning, breaking-change policy |
+| Skill | `polyglot-dev:auth` | Passwords (argon2/bcrypt), sessions, JWT, OAuth2/OIDC+PKCE, authorization, MFA across all three languages |
+| Skill | `polyglot-dev:accessibility` | WCAG 2.2 AA: semantics, keyboard, screen readers, axe-core per stack, manual sign-off |
+| Skill | `polyglot-dev:i18n` | Message catalogs, ICU plurals, Intl/Babel/x-text formatting, RTL, pseudo-localization |
+| Skill | `polyglot-dev:events-and-queues` | Kafka/SQS/RabbitMQ, idempotent consumers, backoff+DLQ, message contracts, async testing |
+| Skill | `polyglot-dev:observability` | Structured logs, levels, redaction, RED/USE metrics, traces, correlation IDs, symptom-based alerting per language; per-language logging depth (slog, structlog, pino/winston) in the skill's `references/` files, loaded on demand |
+| Skill | `polyglot-dev:docs` | READMEs, docstrings, ADRs, API docs, changelogs — docs a new teammate can follow verbatim |
 | Skill | `polyglot-dev:security` | Injection, secrets, crypto, HTTP hardening, dependency auditing across JS/TS, Python, Go; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:performance` | Measure-first optimization: profilers, common wins, benchmarks in CI per language; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:error-handling` | Error chaining (`%w` / `raise from` / `cause`), domain error types, log-once discipline; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:refactoring` | Test-first refactoring: one green step at a time, tool-driven renames, no behavior mixing; per-language depth in the skill's `references/` files, loaded on demand |
-| Skill | `polyglot-dev:ci-cd-polyglot` | CI/CD setup per stack: gates, matrices, caching, secrets, merge gating, release automation |
-| Skill | `polyglot-dev:docker-polyglot` | Dockerfiles and multi-stage builds per language, compose, rootless Podman, image scanning, tagging |
+| Skill | `polyglot-dev:ci-cd` | CI/CD setup per stack: gates, matrices, caching, secrets, merge gating, release automation |
+| Skill | `polyglot-dev:docker` | Dockerfiles and multi-stage builds per language, compose, rootless Podman, image scanning, tagging |
 | Skill | `polyglot-dev:stay-updated` | Official sources, EOL schedules, and a safe one-thing-at-a-time upgrade routine per language; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:concurrency` | Goroutines/channels/errgroup, asyncio vs threads vs processes, event loop + AbortController, cancellation and leak prevention; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:context` | Request-scoped state: ctx cancellation/deadlines/values (Go), contextvars + context managers (Python), no globals; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:graphql` | Schema design, resolvers, dataloaders for N+1, typed errors, depth/complexity limits across gqlgen, Strawberry, yoga/Apollo/Pothos; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:idioms` | Idiomatic Go/Python/JS-TS: guard clauses, EAFP, modern syntax, dataclasses/dunders, Stringer; per-language depth in the skill's `references/` files, loaded on demand |
-| Skill | `polyglot-dev:logging` | Structured logs, levels, correlation IDs, redaction — slog, structlog, pino/winston; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:project-structure` | Standard layout, packaging, toolchain and lint/format gates per stack; per-language depth in the skill's `references/` files, loaded on demand |
 | Skill | `polyglot-dev:web-and-apis` | HTTP services/APIs per stack (net/http vs gin/echo/fiber, FastAPI/Django/Flask) plus browser DOM/fetch in JS/TS; per-language depth in the skill's `references/` files, loaded on demand |
-| Skill | `polyglot-dev:ai-integration-polyglot` | LLM integration per language: provider SDKs, prompting, structured output, embeddings/RAG, token budgets, prompt-injection safety, LLM feature testing |
+| Skill | `polyglot-dev:ai-integration` | LLM integration per language: provider SDKs, prompting, structured output, embeddings/RAG, token budgets, prompt-injection safety, LLM feature testing |
 | Skill | `polyglot-dev:golang-libraries-and-patterns` | When to pick cobra/viper, gRPC, slog, wire/fx, lo, sqlc, testify |
 | Skill | `polyglot-dev:golang-design-and-data` | Structs vs interfaces, composition, common patterns, choosing data structures |
 | Skill | `polyglot-dev:golang-safety` | Panic recovery, nil map/pointer traps, races, overflow, input limits |
@@ -233,7 +231,7 @@ and a pinned markdownlint pass over all docs — on every push and pull request
   near-neighbour skill pairs with the intended winner — re-run those cases
   when any description in a pair changes.
 - Skill activation: `evals/activation-cases.md` defines must-fire cases for
-  all 45 skills and the before/after gate — a description edit needs a green
+  all 43 skills and the before/after gate — a description edit needs a green
   gate (no regression, no unintended leak), a body-only edit needs the
   substance criteria to hold. Run `scripts/eval_skill_matching.py --top 3` for
   the deterministic lexical baseline, or `scripts/eval_skill_llm.py` (with

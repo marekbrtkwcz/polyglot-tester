@@ -1,5 +1,5 @@
 ---
-name: events-and-queues-polyglot
+name: events-and-queues
 description: Load this skill when building event-driven or queue-based systems in JavaScript/TypeScript, Python, or Go — Kafka/SQS/RabbitMQ, producer/consumer contracts, idempotency, retries with backoff, dead-letter queues, and testing async flows.
 ---
 
@@ -40,4 +40,4 @@ description: Load this skill when building event-driven or queue-based systems i
 
 ## Related
 
-- `observability-polyglot` — lag, DLQ depth, and redelivery rate are the signals to watch once events flow.
+- `observability` — lag, DLQ depth, and redelivery rate are the signals to watch once events flow.

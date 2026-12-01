@@ -1,5 +1,5 @@
 ---
-name: ci-cd-polyglot
+name: ci-cd
 description: Load this skill when setting up or changing CI/CD for a JS/TS, Python, or Go project — workflow structure, per-language test/lint gates, matrix builds, caching, secrets, and merge gating.
 ---
 
@@ -54,4 +54,4 @@ jobs:
 
 ## Cross-references
 
-- Knowledge `ci-cd` (GitHub Actions reference), `docker-polyglot` for container-based CI, `stay-updated` for keeping CI versions current.
+- Knowledge `ci-cd` (GitHub Actions reference), `docker` for container-based CI, `stay-updated` for keeping CI versions current.

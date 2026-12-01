@@ -44,7 +44,7 @@ def test_score_case_pass_flaky_and_fail():
     )
     assert (
         llm_eval.score_case(
-            case, ["feature-workflow", "feature-workflow", "debugging-polyglot"]
+            case, ["feature-workflow", "feature-workflow", "debugging"]
         )["verdict"]
         == "flaky"
     )
@@ -55,9 +55,7 @@ def test_score_case_pass_flaky_and_fail():
         == "fail"
     )
     assert (
-        llm_eval.score_case(
-            case, ["debugging-polyglot", "debugging-polyglot", "debugging-polyglot"]
-        )["verdict"]
+        llm_eval.score_case(case, ["debugging", "debugging", "debugging"])["verdict"]
         == "fail"
     )
 
@@ -97,7 +95,7 @@ def test_evaluate_cases_and_render_report():
 def test_main_dry_run_and_missing_key(monkeypatch, capsys):
     assert llm_eval.main(["--dry-run", "--ids", "A1,A2"]) == 0
     out = capsys.readouterr().out
-    assert "dry-run OK: 45 skills, 2 cases" in out
+    assert "dry-run OK: 43 skills, 2 cases" in out
 
     monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)

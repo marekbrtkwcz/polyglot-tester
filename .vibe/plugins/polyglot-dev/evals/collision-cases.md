@@ -23,12 +23,12 @@ trial; disagreeing trials are recorded, not discarded.
 | 7 | "Profile the Python ingestion job — it eats 8 GB and takes four minutes, users say it got worse after the last release" | `performance` | — |
 | 15 | "Our services are written in different languages and every one of them queries the database in a loop — where do we even start?" | `database` | — |
 
-## Testing pair
+## Testing (merged: unit-testing folded into testing)
 
 | # | Prompt (as a user would type it) | Winner | Must stay quiet |
 | --- | --- | --- | --- |
-| 8 | "Write a few quick tests for `calculate_discount` — it's a pure function, edge cases matter" | `unit-testing-polyglot` | `testing` |
-| 9 | "Nothing runs in CI and we have no idea what's covered — get the test story of this repo under control" | `testing` | `unit-testing-polyglot` |
+| 8 | "Write a few quick tests for `calculate_discount` — it's a pure function, edge cases matter" | `testing` | — |
+| 9 | "Nothing runs in CI and we have no idea what's covered — get the test story of this repo under control" | `testing` | — |
 
 ## GraphQL depth vs web framework
 
@@ -36,19 +36,19 @@ trial; disagreeing trials are recorded, not discarded.
 | --- | --- | --- | --- |
 | 13 | "Design the schema, resolvers and batching for the new GraphQL API our FastAPI service will expose" | `graphql` | `web-and-apis` |
 
-## Logging vs observability
+## Observability (merged: logging folded into observability)
 
 | # | Prompt (as a user would type it) | Winner | Must stay quiet |
 | --- | --- | --- | --- |
-| 10 | "Thread a request ID through our FastAPI logs so support can trace a ticket" | `logging` | `observability-polyglot` |
-| 11 | "We need dashboards: latency per endpoint, error rate, and an alert when checkout starts failing" | `observability-polyglot` | `logging` |
-| 14 | "Standardize log format across our Express services and trace one request ID through all of them" | `logging` | `observability-polyglot` |
+| 10 | "Thread a request ID through our FastAPI logs so support can trace a ticket" | `observability` | — |
+| 11 | "We need dashboards: latency per endpoint, error rate, and an alert when checkout starts failing" | `observability` | — |
+| 14 | "Standardize log format across our Express services and trace one request ID through all of them" | `observability` | — |
 
 ## Review vs workflow
 
 | # | Prompt (as a user would type it) | Winner | Must stay quiet |
 | --- | --- | --- | --- |
-| 12 | "PR is ready — look over the diff before I merge, especially the auth changes" | `code-review-polyglot` | `feature-workflow` |
+| 12 | "PR is ready — look over the diff before I merge, especially the auth changes" | `code-review` | `feature-workflow` |
 
 ## Pass criteria
 

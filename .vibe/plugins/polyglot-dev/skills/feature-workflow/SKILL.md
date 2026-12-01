@@ -1,6 +1,6 @@
 ---
 name: feature-workflow
-description: Load this skill when implementing a new feature, bug fix, or refactor in JavaScript, TypeScript, Python, or Go. Covers the end-to-end delivery loop: understand, plan, test-first implement, verify, review, and hand off. For just the review step prefer code-review-polyglot; for just the refactor mechanics prefer refactoring.
+description: Load this skill when implementing a new feature, bug fix, or refactor in JavaScript, TypeScript, Python, or Go. Covers the end-to-end delivery loop: understand, plan, test-first implement, verify, review, and hand off. For just the review step prefer code-review; for just the refactor mechanics prefer refactoring.
 ---
 
 # Feature Workflow (Polyglot)
@@ -49,7 +49,7 @@ Run the checks that can actually fail because of this change:
 
 ## 5. Review
 
-Run the `code-review-polyglot` checklist on the diff before handing off.
+Run the `code-review` checklist on the diff before handing off.
 
 ## 6. Hand off
 

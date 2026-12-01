@@ -1,5 +1,5 @@
 ---
-name: code-review-polyglot
+name: code-review
 description: Load this skill when reviewing a diff, PR, or snippet in JavaScript, TypeScript, Python, or Go. Provides a per-language review checklist with common pitfalls and a verdict format.
 ---
 

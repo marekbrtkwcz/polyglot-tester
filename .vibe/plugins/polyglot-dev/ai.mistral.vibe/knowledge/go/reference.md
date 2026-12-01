@@ -1,6 +1,6 @@
 # Go Diagnostics Reference
 
-Companion to the `debugging-polyglot` skill: the commands that answer
+Companion to the `debugging` skill: the commands that answer
 "where does it break".
 
 ## Pin down a failure

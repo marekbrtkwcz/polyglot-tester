@@ -1,5 +1,5 @@
 ---
-name: ai-integration-polyglot
+name: ai-integration
 description: Load this skill when integrating LLM APIs into an app in JavaScript/TypeScript, Python, or Go — provider and SDK choice, prompt structure, structured output, embeddings and vector search, RAG basics, token budgets and cost/latency control, prompt-injection safety, and testing LLM-backed features.
 ---
 
@@ -54,7 +54,7 @@ description: Load this skill when integrating LLM APIs into an app in JavaScript
 
 ## Related
 
-- `observability-polyglot` — token/cost metrics, latency traces, and drift alerting belong in the same signals as the rest of the app.
+- `observability` — token/cost metrics, latency traces, and drift alerting belong in the same signals as the rest of the app.
 - `security` — API-key handling and injection hardening around the integration points.
 - `testing` — where the golden-set regression gate for prompts lives in the suite.
-- `api-design-polyglot` — if the LLM feature is exposed as an endpoint, the error-envelope and rate-limiting rules apply.
+- `api-design` — if the LLM feature is exposed as an endpoint, the error-envelope and rate-limiting rules apply.

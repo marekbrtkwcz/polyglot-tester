@@ -1,5 +1,5 @@
 ---
-name: docker-polyglot
+name: docker
 description: Load this skill when containerizing a JS/TS, Python, or Go app with Docker or Podman — Dockerfile best practices, multi-stage builds per language, compose for local dev, rootless Podman, image scanning, and tagging discipline.
 ---
 

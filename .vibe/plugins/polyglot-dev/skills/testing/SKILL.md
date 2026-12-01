@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Load this skill when writing or running tests in JavaScript, TypeScript, Python, or Go: framework choice, structure, deterministic test data, running commands, and coverage. For the fast, isolated unit layer alone prefer unit-testing-polyglot; for advanced per-language techniques also read the matching references/ file (go.md, python.md, ts.md).
+description: Load this skill when writing or running tests in JavaScript, TypeScript, Python, or Go: fast isolated unit tests, mocks/doubles, framework choice, structure across layers, deterministic test data, single-test runs, and coverage. Once the language is known, also read the matching references/ file (go.md, python.md, ts.md) for per-language depth.
 ---
 # Testing
 
@@ -11,13 +11,18 @@ Detect before creating: look for config files — `vitest.config.ts` /
 `*_test.go` files (Go). Never introduce a second framework alongside an
 existing one.
 
+Keep the **unit layer** fast and isolated (no network, no DB, no filesystem,
+no real clock — milliseconds per test); put slow integration in its own layer.
+
 ## JavaScript / TypeScript
 
 - Default runner: **Vitest** for units, **Playwright** for E2E/API.
-- One behavior per test; name describes the observable outcome.
+- Mock modules with `vi.mock('./api')` only at boundaries; prefer dependency
+  injection over mocks. Use `vi.useFakeTimers()` for time and restore in
+  `afterEach`.
+- Run one test: `vitest -t 'adds two numbers'`; coverage: `vitest run --coverage`.
 - Async assertions: always `await`; never `setTimeout` sleeps — use fake
   timers or auto-waiting assertions.
-- Coverage: `vitest run --coverage`.
 
 ```ts
 import { describe, it, expect } from "vitest";
@@ -31,9 +36,10 @@ describe("sum()", () => {
 
 ## Python
 
-- **pytest** with `tmp_path`, `monkeypatch`, `capsys` built-ins over
-  hand-rolled fixtures.
-- `pytest -q` to run; `-k name` to filter; `--lf` for last-failed.
+- **pytest** with plain `assert`, `@pytest.fixture`, `parametrize`, and
+  `tmp_path` / `monkeypatch` / `capsys` built-ins over hand-rolled fixtures.
+- `pytest -q` to run; `-k name` to filter; `-x` to stop at first failure;
+  `--lf` for last-failed.
 - Type hints in test code; dataclasses for fixtures.
 - Coverage: `pytest --cov=mypackage --cov-report=term-missing`.
 
@@ -44,7 +50,8 @@ def test_sum():
 
 ## Go
 
-- Table-driven subtests with `t.Run`, `t.Parallel` for independent cases.
+- Table-driven subtests with `t.Run`, `t.Parallel` for independent cases,
+  `httptest.NewServer` for HTTP handlers.
 - `go test ./...` runs everything; `-run TestName` filters; `-race` and
   `-count=1` belong in CI.
 - Use `t.Cleanup` for teardown, `t.TempDir` for files, `t.Setenv` for env.

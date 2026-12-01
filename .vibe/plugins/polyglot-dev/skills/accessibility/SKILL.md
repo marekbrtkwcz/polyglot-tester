@@ -1,5 +1,5 @@
 ---
-name: accessibility-polyglot
+name: accessibility
 description: Load this skill when building or auditing accessible UI in JavaScript/TypeScript, Python-generated HTML, or Go templates — WCAG 2.2 AA: semantics, keyboard, screen readers, contrast, focus, and automated a11y testing per stack.
 ---
 

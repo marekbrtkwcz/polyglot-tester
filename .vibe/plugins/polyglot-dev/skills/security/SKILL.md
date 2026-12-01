@@ -60,7 +60,7 @@ file for the language in use (relative to this skill's directory):
 | Python | `references/python.md` | SQL/eval/pickle/YAML injection, path traversal, secrets handling, bandit/Safety toolchain |
 | JavaScript/TypeScript | `references/ts.md` | XSS and injection, prototype pollution, unsafe deserialization, secrets, npm audit, HTTP headers |
 
-See also `auth-polyglot` for auth-specific controls.
+See also `auth` for auth-specific controls.
 
 ## Related
 

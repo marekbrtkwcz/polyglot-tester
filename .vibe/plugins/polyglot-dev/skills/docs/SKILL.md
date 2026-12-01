@@ -1,5 +1,5 @@
 ---
-name: docs-polyglot
+name: docs
 description: Load this skill when writing or updating project documentation in any language — READMEs, docstrings, ADRs, API docs, and changelogs that a new teammate can follow verbatim.
 ---
 

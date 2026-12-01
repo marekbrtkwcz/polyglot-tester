@@ -172,9 +172,7 @@ def test_read_only_agents_have_approved_bash():
 def test_ai_integration_skill_has_no_invented_go_sdk():
     # Mistral ships official SDKs for Python and JS/TS only; the Go note
     # must point at the OpenAI-compatible endpoint, not an invented package.
-    text = (SKILLS_DIR / "ai-integration-polyglot" / "SKILL.md").read_text(
-        encoding="utf-8"
-    )
+    text = (SKILLS_DIR / "ai-integration" / "SKILL.md").read_text(encoding="utf-8")
     assert "mistralai/client-go" not in text
     assert "https://api.mistral.ai/v1" in text
 

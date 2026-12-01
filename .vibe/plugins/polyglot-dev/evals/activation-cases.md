@@ -54,63 +54,63 @@ Per case, scored per trial (same as the collision cases):
 
 | # | Prompt (as a user would type it) | Must fire | Must not dominate |
 | --- | --- | --- | --- |
-| A1 | "We need the checkout endpoint to reject negative quantities — take it all the way to a fix you can prove works" | `feature-workflow` | `unit-testing-polyglot` |
-| A2 | "Checkout returns 500 with nothing in the logs — find out why it dies" | `debugging-polyglot` | `feature-workflow` |
-| A3 | "I'm on main by accident with two finished commits — move them to a branch without losing anything" | `git-workflow-polyglot` | `refactoring` |
-| A4 | "We ship 2.0 on Friday — what should users read about what changed?" | `release-and-changelog` | `docs-polyglot` |
-| A5 | "The getting-started guide at the repo root hasn't worked for months — make it match reality" | `docs-polyglot` | `feature-workflow` |
-| A6 | "Every PR rebuilds everything and takes 25 minutes — run only what the diff can break" | `ci-cd-polyglot` | `feature-workflow` |
-| A7 | "The app ships in Polish and German; where do we stand for Arabic?" | `i18n-polyglot` | `feature-workflow` |
-| A8 | "A blind employee cannot place an order in the dashboard — find out where the UI blocks them" | `accessibility-polyglot` | `debugging-polyglot` |
+| A1 | "We need the checkout endpoint to reject negative quantities — take it all the way to a fix you can prove works" | `feature-workflow` | `testing` |
+| A2 | "Checkout returns 500 with nothing in the logs — find out why it dies" | `debugging` | `feature-workflow` |
+| A3 | "I'm on main by accident with two finished commits — move them to a branch without losing anything" | `git-workflow` | `refactoring` |
+| A4 | "We ship 2.0 on Friday — what should users read about what changed?" | `release-and-changelog` | `docs` |
+| A5 | "The getting-started guide at the repo root hasn't worked for months — make it match reality" | `docs` | `feature-workflow` |
+| A6 | "Every PR rebuilds everything and takes 25 minutes — run only what the diff can break" | `ci-cd` | `feature-workflow` |
+| A7 | "The app ships in Polish and German; where do we stand for Arabic?" | `i18n` | `feature-workflow` |
+| A8 | "A blind employee cannot place an order in the dashboard — find out where the UI blocks them" | `accessibility` | `debugging` |
 
 ## AI integration
 
 | # | Prompt (as a user would type it) | Must fire | Must not dominate |
 | --- | --- | --- | --- |
-| A9 | "Our support bot invents refund rules that don't exist — plug it into a real model and make it answer only from our own docs" | `ai-integration-polyglot` | `debugging-polyglot` |
+| A9 | "Our support bot invents refund rules that don't exist — plug it into a real model and make it answer only from our own docs" | `ai-integration` | `debugging` |
 
 ## Language-specific depth
 
 | # | Prompt (as a user would type it) | Must fire | Must not dominate |
 | --- | --- | --- | --- |
 | A10 | "Our Python GraphQL API runs one query per list item — fix the N+1 and make the schema safe against deeply nested queries" | `graphql` | `web-and-apis` |
-| A11 | "Standardize logging across our Node services so one request ID traces a call through all of them, and make sure tokens never reach the logs" | `logging` | `observability-polyglot` |
+| A11 | "Standardize logging across our Node services so one request ID traces a call through all of them, and make sure tokens never reach the logs" | `observability` | `security` |
 
 ## Merged twin groups (language named in the prompt)
 
 One must-fire case per merged group gates the `references/` wiring added
 on 2026-11-27: the prompt names a language, the merged skill must fire
 (and read the matching `references/<lang>.md`), and near neighbours must
-not dominate. The graphql and logging groups are covered by A10/A11.
+not dominate. The graphql and observability groups are covered by A10/A11.
 
 | # | Prompt (as a user would type it) | Must fire | Must not dominate |
 | --- | --- | --- | --- |
 | A12 | "Our Go service leaks goroutines on every request — find and fix the leak" | `concurrency` | `performance` |
 | A13 | "Pass request-scoped values through our Python services without global state" | `context` | `concurrency` |
 | A14 | "Our Django ORM fires one query per row in the list endpoint" | `database` | `performance` |
-| A15 | "Callers in our Express app can't tell a 404 from a 500 — give them typed errors" | `error-handling` | `api-design-polyglot` |
+| A15 | "Callers in our Express app can't tell a 404 from a 500 — give them typed errors" | `error-handling` | `api-design` |
 | A16 | "Make this TypeScript codebase read idiomatic — modern syntax and small habits" | `idioms` | `refactoring` |
-| A17 | "Our FastAPI endpoint got slower after the last release — profile it and prove the fix" | `performance` | `observability-polyglot` |
+| A17 | "Our FastAPI endpoint got slower after the last release — profile it and prove the fix" | `performance` | `observability` |
 | A18 | "Reorganize our Go module into a standard layout with a lint gate" | `project-structure` | `refactoring` |
 | A19 | "Rename this function across our whole Python codebase, safely" | `refactoring` | `project-structure` |
 | A20 | "Audit our Node API for injection and leaked secrets before launch" | `security` | `dependency-audit` |
 | A21 | "Bump our TypeScript toolchain safely — ES proposals, release notes, Node LTS" | `stay-updated` | `dependency-audit` |
-| A22 | "Add property-based tests and benchmarks to our Go package" | `testing` | `unit-testing-polyglot` |
-| A23 | "Build a JSON API in Go with middleware order and graceful shutdown" | `web-and-apis` | `api-design-polyglot` |
+| A22 | "Add property-based tests and benchmarks to our Go package" | `testing` | `performance` |
+| A23 | "Build a JSON API in Go with middleware order and graceful shutdown" | `web-and-apis` | `api-design` |
 | A24 | "Our Go service opens a new DB connection per request — set up pooling and context-aware queries properly" | `database` | `web-and-apis` |
 
 ## Remaining cross-language and operational skills
 
 | # | Prompt (as a user would type it) | Must fire | Must not dominate |
 | --- | --- | --- | --- |
-| A25 | "Design the v2 orders endpoint — cursor pagination, consistent error payloads, and how to retire v1 without breaking mobile clients" | `api-design-polyglot` | `web-and-apis` |
-| A26 | "Add login, session cookies, and OAuth2 with PKCE plus role checks to our web app" | `auth-polyglot` | `security` |
-| A27 | "Look over my PR diff before I merge — tell me what's risky or buggy and whether it's ready to ship" | `code-review-polyglot` | `feature-workflow` |
+| A25 | "Design the v2 orders endpoint — cursor pagination, consistent error payloads, and how to retire v1 without breaking mobile clients" | `api-design` | `web-and-apis` |
+| A26 | "Add login, session cookies, and OAuth2 with PKCE plus role checks to our web app" | `auth` | `security` |
+| A27 | "Look over my PR diff before I merge — tell me what's risky or buggy and whether it's ready to ship" | `code-review` | `feature-workflow` |
 | A28 | "Check our npm, pip, and go.mod packages for known CVEs and stale versions before Monday's release" | `dependency-audit` | `security` |
-| A29 | "Shrink our Go and Node container images with multi-stage builds and get local compose working under rootless Podman" | `docker-polyglot` | `ci-cd-polyglot` |
-| A30 | "Our SQS worker processes duplicate payment messages and retries forever — make consumers idempotent with backoff and a dead-letter queue" | `events-and-queues-polyglot` | `concurrency` |
-| A31 | "Set up latency and error-rate dashboards, distributed traces, and symptom-based alerts across our checkout services" | `observability-polyglot` | `logging` |
-| A32 | "Write fast isolated tests for `calculate_discount` with stubs for the clock and run just that single test file" | `unit-testing-polyglot` | `testing` |
+| A29 | "Shrink our Go and Node container images with multi-stage builds and get local compose working under rootless Podman" | `docker` | `ci-cd` |
+| A30 | "Our SQS worker processes duplicate payment messages and retries forever — make consumers idempotent with backoff and a dead-letter queue" | `events-and-queues` | `concurrency` |
+| A31 | "Set up latency and error-rate dashboards, distributed traces, and symptom-based alerts across our checkout services" | `observability` | `performance` |
+| A32 | "Write fast isolated tests for `calculate_discount` with stubs for the clock and run just that single test file" | `testing` | `feature-workflow` |
 
 ## Go-specific skills
 
@@ -137,7 +137,7 @@ not dominate. The graphql and logging groups are covered by A10/A11.
 | --- | --- | --- | --- |
 | A42 | "Publish our TypeScript library with both ESM, CJS, and .d.ts files — should we use tsc, tsup, or Vite?" | `typescript-build-and-bundling` | `typescript-ecosystem-and-packages` |
 | A43 | "Should we switch our JS monorepo from npm to pnpm, fix our package.json exports map, and publish with provenance?" | `typescript-ecosystem-and-packages` | `typescript-build-and-bundling` |
-| A44 | "Replace ESLint and Prettier with Biome in our TypeScript repo and wire a failing CI gate plus pre-commit hook" | `typescript-lint-format-tooling` | `ci-cd-polyglot` |
+| A44 | "Replace ESLint and Prettier with Biome in our TypeScript repo and wire a failing CI gate plus pre-commit hook" | `typescript-lint-format-tooling` | `ci-cd` |
 | A45 | "Stream a 2 GB CSV through our Node.js TypeScript CLI and shut down cleanly on SIGINT without dropping buffers" | `typescript-node-runtime` | `web-and-apis` |
 | A46 | "Replace the `any` casts in our TypeScript API client with discriminated unions, branded IDs, and custom type guards" | `typescript-typing-advanced` | `idioms` |
 
@@ -155,9 +155,10 @@ every group's deferral sentences and twin-collision rows.
 
 ## Coverage
 
-Coverage accounting (2026-12-01): **45 of 45 skills** have at least one
-must-fire case (A1–A46 — `database` is the target of both A14 and A24, so
-46 cases cover all 45 unique skills). Enforced in `tests/test_eval_skill_matching.py`.
+Coverage accounting (2026-12-01): **43 of 43 skills** have at least one
+must-fire case (A1–A46 — `database`, `observability`, and `testing` each have
+two cases, so 46 cases cover all 43 unique skills). Enforced in
+`tests/test_eval_skill_matching.py`.
 Extend per the coverage rule as skills are edited: one must-fire case
 rides along with the edit that needs it — do not batch-write cases nobody
 has scored. Behavioural scoring needs a model judge; the deterministic

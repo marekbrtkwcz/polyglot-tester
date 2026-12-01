@@ -1,5 +1,5 @@
 ---
-name: api-design-polyglot
+name: api-design
 description: Load this skill when designing, versioning, or hardening HTTP/GraphQL/gRPC APIs in any language — resource modeling, status codes, pagination, error envelopes, and breaking-change policy.
 ---
 
@@ -34,10 +34,10 @@ description: Load this skill when designing, versioning, or hardening HTTP/Graph
 
 ## Cross-cutting
 
-- Auth on every endpoint; rate limiting; request/response logging with correlation IDs (see `observability-polyglot`).
+- Auth on every endpoint; rate limiting; request/response logging with correlation IDs (see `observability`).
 - Contract tests against the OpenAPI/proto spec so clients and server can't drift.
 
 ## Related
 
 - `graphql` — GraphQL schema and resolver depth when the API is GraphQL.
-- `auth-polyglot` — authentication and authorization controls for the endpoints designed here.
+- `auth` — authentication and authorization controls for the endpoints designed here.

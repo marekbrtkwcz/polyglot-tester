@@ -1,5 +1,5 @@
 ---
-name: git-workflow-polyglot
+name: git-workflow
 description: Load this skill for day-to-day git work in any project: commit conventions, branching, pull requests, rebases, bisect, and recovering from mistakes. Language-agnostic.
 ---
 
@@ -51,4 +51,4 @@ description: Load this skill for day-to-day git work in any project: commit conv
 ## Related
 
 - `release-and-changelog` — tagging and release notes on top of the branch/commit flow.
-- `code-review-polyglot` — the review checklist to run before merging the PR.
+- `code-review` — the review checklist to run before merging the PR.

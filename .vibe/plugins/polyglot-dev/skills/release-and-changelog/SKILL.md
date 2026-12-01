@@ -54,6 +54,6 @@ Pre-1.0 (`0.x.y`): MINOR may include breaking changes; say so explicitly in the 
 
 ## Related
 
-- `git-workflow-polyglot` — the tagging and branch mechanics releases build on.
-- `ci-cd-polyglot` — the workflow that ships and verifies the release tag.
+- `git-workflow` — the tagging and branch mechanics releases build on.
+- `ci-cd` — the workflow that ships and verifies the release tag.
 - Knowledge `ci-cd` — release pipeline shape and diagnostics.

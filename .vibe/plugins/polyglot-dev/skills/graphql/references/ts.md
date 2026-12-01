@@ -28,7 +28,7 @@
 - Depth limit + query complexity limit (e.g. `graphql-validation-complexity` or yoga's built-in) — a deeply nested query is a DoS.
 - Disable introspection in production (or gate it); disable playground/graphiql in production.
 - Persisted queries / allowlist in production if clients are known.
-- Auth: resolve identity in `context` from the verified token (see `auth-polyglot`); enforce field-level auth in resolvers or with a directive.
+- Auth: resolve identity in `context` from the verified token (see `auth`); enforce field-level auth in resolvers or with a directive.
 
 ## Client side
 

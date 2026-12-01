@@ -1,5 +1,5 @@
 ---
-name: debugging-polyglot
+name: debugging
 description: Load this skill when diagnosing a failing test, crash, or reported defect in JavaScript, TypeScript, Python, or Go: classify the failure, build a reproduction loop, and isolate the root cause per language.
 ---
 

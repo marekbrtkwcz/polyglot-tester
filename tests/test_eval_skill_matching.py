@@ -16,7 +16,7 @@ spec.loader.exec_module(esm)
 
 def test_load_skills_reads_every_skill_description():
     skills = esm.load_skills()
-    assert len(skills) == 45
+    assert len(skills) == 43
     assert all(desc for desc in skills.values())
     assert "feature-workflow" in skills
 

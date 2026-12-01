@@ -1,5 +1,5 @@
 ---
-name: i18n-polyglot
+name: i18n
 description: Load this skill when internationalizing an app in JavaScript/TypeScript, Python, or Go — locale switching, translation files, date/number/currency formatting, pluralization, RTL, and fallback behavior.
 ---
 

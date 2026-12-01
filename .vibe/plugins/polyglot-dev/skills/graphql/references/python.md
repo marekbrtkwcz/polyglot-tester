@@ -50,4 +50,4 @@ class Query:
 
 - Knowledge `python` — Python toolchain and conventions: uv/venv, pyproject.toml, pytest, ruff, mypy, everyday commands.
 - `web-and-apis` — HTTP framework choice (FastAPI/Django/Flask), REST endpoints, background tasks.
-- `api-design-polyglot` — cross-language API design rules when the API is GraphQL.
+- `api-design` — cross-language API design rules when the API is GraphQL.

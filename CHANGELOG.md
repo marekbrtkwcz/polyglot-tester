@@ -6,6 +6,18 @@ versioning is semantic.
 
 ## [Unreleased]
 
+### Breaking
+
+- Eliminated the last two skill-collision pairs and dropped the `-polyglot`
+  suffix across all cross-language skills (skill count 45 → 43):
+  - Folded `unit-testing-polyglot` into `testing`.
+  - Merged `logging` (with its `references/{go,python,ts}.md` files) and
+    `observability-polyglot` into `observability`.
+  - Renamed the 12 remaining `*-polyglot` skills (`accessibility`,
+    `ai-integration`, `api-design`, `auth`, `ci-cd`, `code-review`,
+    `debugging`, `docker`, `docs`, `events-and-queues`, `git-workflow`,
+    `i18n`).
+
 ### Added
 
 - `guard_secrets.py`: detects database/broker connection strings carrying
