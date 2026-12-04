@@ -36,6 +36,6 @@ jobs:
           git archive --format=zip --prefix=polyglot-dev/ -o "dist/polyglot-dev-${GITHUB_REF_NAME#v}.zip" "HEAD:.vibe/plugins/polyglot-dev"
           python -c "import zipfile,sys; names=zipfile.ZipFile('dist/polyglot-dev-${GITHUB_REF_NAME#v}.zip').namelist(); print('\n'.join(names[:5])); print(f'... {len(names)} files'); assert not any('/tests/' in n for n in names), 'tests leaked into the zip'"
       - name: Attach zip to the release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: dist/*.zip
